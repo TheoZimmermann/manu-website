@@ -1,32 +1,58 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'Familjen Grotesk', sans-serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Titan One', 'Fredoka', cursive, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --color-taupe-50: oklch(98.6% 0.002 67.8);
-  --color-taupe-100: oklch(96% 0.002 17.2);
-  --color-taupe-200: oklch(92.2% 0.005 34.3);
-  --color-taupe-300: oklch(86.8% 0.007 39.5);
-  --color-taupe-400: oklch(71.4% 0.014 41.2);
-  --color-taupe-500: oklch(54.7% 0.021 43.1);
-  --color-taupe-600: oklch(43.8% 0.017 39.3);
-  --color-taupe-700: oklch(36.7% 0.016 35.7);
-  --color-taupe-800: oklch(26.8% 0.011 36.5);
-  --color-taupe-900: oklch(21.4% 0.009 43.1);
-  --color-taupe-950: oklch(14.7% 0.004 49.3);
+  /* Primary: Forest Pine Green (#2E4A3F) */
+  --color-primary-50: #F3F7F5;
+  --color-primary-100: #E3EDE8;
+  --color-primary-200: #C7DCD2;
+  --color-primary-300: #9EC1B1;
+  --color-primary-400: #5C8F7A;
+  --color-primary-500: #3E6656;
+  --color-primary-600: #2E4A3F;
+  --color-primary-700: #243B32;
+  --color-primary-800: #1B2B25;
+  --color-primary-900: #121C18;
+  --color-primary-950: #0A100E;
+
+  /* Secondary: Golden Amber (#F59E0B) */
+  --color-secondary-50: #FFFBEB;
+  --color-secondary-100: #FEF3C7;
+  --color-secondary-200: #FDE68A;
+  --color-secondary-300: #FCD34D;
+  --color-secondary-400: #FBBF24;
+  --color-secondary-500: #F59E0B;
+  --color-secondary-600: #D97706;
+  --color-secondary-700: #B45309;
+  --color-secondary-800: #92400E;
+  --color-secondary-900: #78350F;
+
+  /* Main Neutral / Gray-Whiteish (#F5F5F5) */
+  --color-surface-50: #FAFAFA;
+  --color-surface-100: #F5F5F5;
+  --color-surface-200: #EEEEEE;
+  --color-surface-300: #E0E0E0;
+  --color-surface-400: #BDBDBD;
+  --color-surface-500: #9E9E9E;
+  --color-surface-600: #757575;
+  --color-surface-700: #616161;
+  --color-surface-800: #424242;
+  --color-surface-900: #212121;
+  --color-surface-950: #141414;
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-taupe-100);
+    background-color: var(--color-surface-100);
     --scroll-padding-top: 0;
     scroll-padding-top: var(--scroll-padding-top);
 
     @variant dark {
-      background-color: var(--color-taupe-950);
+      background-color: var(--color-surface-950);
     }
   }
 }

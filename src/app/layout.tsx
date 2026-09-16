@@ -1,28 +1,27 @@
-import Image from 'next/image'
-
-import { ButtonLink, PlainButtonLink } from '@/components/elements/button'
+import { ButtonLink } from '@/components/elements/button'
 import { Main } from '@/components/elements/main'
-import { GitHubIcon } from '@/components/icons/social/github-icon'
-import { XIcon } from '@/components/icons/social/x-icon'
-import { YouTubeIcon } from '@/components/icons/social/youtube-icon'
+import { InstagramIcon } from '@/components/icons/social/instagram-icon'
+import { WhatsAppIcon } from '@/components/icons/social/whatsapp-icon'
 import {
   FooterCategory,
   FooterLink,
   FooterWithNewsletterFormCategoriesAndSocialIcons,
-  NewsletterForm,
   SocialLink,
 } from '@/components/sections/footer-with-newsletter-form-categories-and-social-icons'
-import {
-  NavbarLink,
-  NavbarLogo,
-  NavbarWithLinksActionsAndCenteredLogo,
-} from '@/components/sections/navbar-with-links-actions-and-centered-logo'
+import { SiteHeader } from '@/components/sections/site-header'
 import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Oatmeal Kit Demo',
-}
+  title: 'Manu & the Dogs — Promenades et Garde Familiale de Chiens',
+  description:
+    'Service bienveillant et attentif de promenades en pleine nature et garde familiale à domicile pour vos chiens. Petlets groupes, suivi personnalisé et confiance.',
+  icons: {
+    icon: '/img/logos/logo_favicon.png',
+    shortcut: '/img/logos/logo_favicon.png',
+    apple: '/img/logos/logo_favicon.png',
+  },
+};
 
 export default function RootLayout({
   children,
@@ -30,114 +29,91 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Titan+One&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body>
+      <body className="min-h-screen bg-surface-100 text-surface-900 antialiased font-sans dark:bg-surface-950 dark:text-surface-50">
         <>
-          <NavbarWithLinksActionsAndCenteredLogo
-            id="navbar"
-            links={
-              <>
-                <NavbarLink href="/pricing">Pricing</NavbarLink>
-                <NavbarLink href="/about">About</NavbarLink>
-                <NavbarLink href="#">Docs</NavbarLink>
-                <NavbarLink href="#" className="sm:hidden">
-                  Log in
-                </NavbarLink>
-              </>
-            }
-            logo={
-              <NavbarLogo href="/">
-                <Image
-                  src="/img/logos/oatmeal-familjen-color-taupe-950.svg"
-                  alt="Oatmeal"
-                  className="dark:hidden"
-                  width={96}
-                  height={28}
-                />
-                <Image
-                  src="/img/logos/oatmeal-familjen-color-white.svg"
-                  alt="Oatmeal"
-                  className="not-dark:hidden"
-                  width={96}
-                  height={28}
-                />
-              </NavbarLogo>
-            }
-            actions={
-              <>
-                <PlainButtonLink href="#" className="max-sm:hidden">
-                  Log in
-                </PlainButtonLink>
-                <ButtonLink href="#">Get started</ButtonLink>
-              </>
-            }
-          />
+          <SiteHeader whatsappNumber="+41 79 123 45 67" />
 
           <Main>{children}</Main>
 
           <FooterWithNewsletterFormCategoriesAndSocialIcons
             id="footer"
             cta={
-              <NewsletterForm
-                headline="Stay in the loop"
-                subheadline={
-                  <p>
-                    Get customer support tips, product updates and customer stories that you can archive as soon as they
-                    arrive.
-                  </p>
-                }
-                action="#"
-              />
+              <div className="space-y-4">
+                <h3 className="font-display text-2xl tracking-normal text-primary-600 dark:text-primary-200">
+                  Offrez à votre chien l’attention qu’il mérite.
+                </h3>
+                <p className="max-w-md text-sm/6 text-surface-600 dark:text-surface-400">
+                  Des balades régulières en pleine nature et une garde chaleureuse à la maison. Premier échange offert
+                  pour faire connaissance avec vous et votre chien.
+                </p>
+                <div className="pt-2">
+                  <ButtonLink
+                    href="https://wa.me/41791234567?text=Bonjour%20Manu,%20j'aimerais%20faire%20une%20première%20rencontre."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-primary-600 text-white hover:bg-primary-700 dark:bg-secondary-500 dark:text-surface-950 dark:hover:bg-secondary-400"
+                  >
+                    Discuter sur WhatsApp (+41 79 123 45 67)
+                  </ButtonLink>
+                </div>
+              </div>
             }
             links={
               <>
-                <FooterCategory title="Product">
-                  <FooterLink href="#">Features</FooterLink>
-                  <FooterLink href="#">Pricing</FooterLink>
-                  <FooterLink href="#">Integrations</FooterLink>
+                <FooterCategory title="Prestations">
+                  <FooterLink href="#promenades">Promenades collectives</FooterLink>
+                  <FooterLink href="#promenades">Balades individuelles</FooterLink>
+                  <FooterLink href="#garde">Garde familiale de jour</FooterLink>
+                  <FooterLink href="#garde">Pension vacances &amp; week-ends</FooterLink>
                 </FooterCategory>
-                <FooterCategory title="Company">
-                  <FooterLink href="#">About</FooterLink>
-                  <FooterLink href="#">Careers</FooterLink>
-                  <FooterLink href="#">Blog</FooterLink>
-                  <FooterLink href="#">Press Kit</FooterLink>
+                <FooterCategory title="La Troupe">
+                  <FooterLink href="#reguliers">Les Réguliers</FooterLink>
+                  <FooterLink href="#a-propos">À propos de Manu</FooterLink>
+                  <FooterLink href="#a-propos">Philosophie &amp; Sécurité</FooterLink>
                 </FooterCategory>
-                <FooterCategory title="Resources">
-                  <FooterLink href="#">Help Center</FooterLink>
-                  <FooterLink href="#">API Docs</FooterLink>
-                  <FooterLink href="#">Status</FooterLink>
-                  <FooterLink href="#">Contact</FooterLink>
-                </FooterCategory>
-                <FooterCategory title="Legal">
-                  <FooterLink href="/privacy-policy">Privacy Policy</FooterLink>
-                  <FooterLink href="#">Terms of Service</FooterLink>
-                  <FooterLink href="#">Security</FooterLink>
+                <FooterCategory title="Contact direct">
+                  <FooterLink href="#contact">Coordonnées complètes</FooterLink>
+                  <FooterLink
+                    href="https://wa.me/41791234567?text=Bonjour%20Manu!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp : +41 79 123 45 67
+                  </FooterLink>
+                  <FooterLink href="mailto:contact@manu-and-the-dogs.ch">contact@manu-and-the-dogs.ch</FooterLink>
+                  <FooterLink href="https://instagram.com/manuandthedogs" target="_blank" rel="noopener noreferrer">
+                    Instagram @manuandthedogs
+                  </FooterLink>
                 </FooterCategory>
               </>
             }
-            fineprint="© 2025 Oatmeal, Inc."
+            fineprint={`© ${new Date().getFullYear()} Manu & the Dogs. Tous droits réservés.`}
             socialLinks={
               <>
-                <SocialLink href="https://x.com" name="X">
-                  <XIcon />
+                <SocialLink
+                  href="https://wa.me/41791234567?text=Bonjour%20Manu!"
+                  name="WhatsApp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon className="size-5" />
                 </SocialLink>
-                <SocialLink href="https://github.com" name="GitHub">
-                  <GitHubIcon />
-                </SocialLink>
-                <SocialLink href="https://www.youtube.com" name="YouTube">
-                  <YouTubeIcon />
+                <SocialLink
+                  href="https://instagram.com/manuandthedogs"
+                  name="Instagram"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <InstagramIcon className="size-5" />
                 </SocialLink>
               </>
             }
