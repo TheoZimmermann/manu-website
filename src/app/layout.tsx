@@ -1,4 +1,5 @@
 import { ButtonLink } from '@/components/elements/button'
+import { BloownPeek } from '@/components/elements/bloown-peek'
 import { Main } from '@/components/elements/main'
 import { InstagramIcon } from '@/components/icons/social/instagram-icon'
 import { WhatsAppIcon } from '@/components/icons/social/whatsapp-icon'
@@ -9,38 +10,58 @@ import {
   SocialLink,
 } from '@/components/sections/footer-with-newsletter-form-categories-and-social-icons'
 import { SiteHeader } from '@/components/sections/site-header'
+import { loadSite, waUrl } from '@/lib/content'
 import type { Metadata } from 'next'
 import './globals.css'
 
-export const metadata: Metadata = {
-  title: 'Manu & the Dogs — Promenades et Garde Familiale de Chiens',
-  description:
-    'Service bienveillant et attentif de promenades en pleine nature et garde familiale à domicile pour vos chiens. Petlets groupes, suivi personnalisé et confiance.',
-  icons: {
-    icon: '/img/logos/logo_favicon.png',
-    shortcut: '/img/logos/logo_favicon.png',
-    apple: '/img/logos/logo_favicon.png',
-  },
-};
+export function generateMetadata(): Metadata {
+  const { metadata } = loadSite()
+  return {
+    title: metadata.title,
+    description: metadata.description,
+    icons: {
+      icon: [
+        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      ],
+      shortcut: '/favicon.ico',
+      apple: '/apple-touch-icon.png',
+    },
+    manifest: '/site.webmanifest',
+  }
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const site = loadSite()
+
   return (
     <html lang="fr" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Titan+One&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap"
           rel="stylesheet"
         />
+        {/* Brother 1816 / Brother 1816 Printed — the logo lettering, via Adobe Fonts */}
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="" />
+        <link rel="stylesheet" href="https://use.typekit.net/dbd8unx.css" />
       </head>
-      <body className="min-h-screen bg-surface-100 text-surface-900 antialiased font-sans dark:bg-surface-950 dark:text-surface-50">
+      <body className="min-h-screen bg-surface-100 font-sans text-surface-900 antialiased dark:bg-surface-950 dark:text-surface-50">
         <>
-          <SiteHeader whatsappNumber="+41 79 123 45 67" />
+          <SiteHeader
+            navItems={site.nav}
+            whatsappNumber={site.whatsapp.number}
+            whatsappUrl={waUrl(site.whatsapp.number, site.whatsapp.contactPrefill)}
+            instagramUrl={site.instagram.url}
+          />
+
+          <BloownPeek />
 
           <Main>{children}</Main>
 
@@ -48,73 +69,47 @@ export default function RootLayout({
             id="footer"
             cta={
               <div className="space-y-4">
-                <h3 className="font-display text-2xl tracking-normal text-primary-600 dark:text-primary-200">
-                  Offrez à votre chien l’attention qu’il mérite.
-                </h3>
-                <p className="max-w-md text-sm/6 text-surface-600 dark:text-surface-400">
-                  Des balades régulières en pleine nature et une garde chaleureuse à la maison. Premier échange offert
-                  pour faire connaissance avec vous et votre chien.
-                </p>
+                <h3 className="font-accent text-2xl tracking-normal text-white">{site.footer.ctaHeading}</h3>
+                <p className="max-w-md text-sm/6 text-primary-200">{site.footer.ctaText}</p>
                 <div className="pt-2">
                   <ButtonLink
-                    href="https://wa.me/41791234567?text=Bonjour%20Manu,%20j'aimerais%20faire%20une%20première%20rencontre."
+                    href={site.footer.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-primary-600 text-white hover:bg-primary-700 dark:bg-secondary-500 dark:text-surface-950 dark:hover:bg-secondary-400"
+                    className="dark:bg-secondary-500 dark:text-surface-950 dark:hover:bg-secondary-400"
                   >
-                    Discuter sur WhatsApp (+41 79 123 45 67)
+                    {site.footer.ctaButtonLabel}
                   </ButtonLink>
                 </div>
               </div>
             }
             links={
               <>
-                <FooterCategory title="Prestations">
-                  <FooterLink href="#promenades">Promenades collectives</FooterLink>
-                  <FooterLink href="#promenades">Balades individuelles</FooterLink>
-                  <FooterLink href="#garde">Garde familiale de jour</FooterLink>
-                  <FooterLink href="#garde">Pension vacances &amp; week-ends</FooterLink>
-                </FooterCategory>
-                <FooterCategory title="La Troupe">
-                  <FooterLink href="#reguliers">Les Réguliers</FooterLink>
-                  <FooterLink href="#a-propos">À propos de Manu</FooterLink>
-                  <FooterLink href="#a-propos">Philosophie &amp; Sécurité</FooterLink>
-                </FooterCategory>
-                <FooterCategory title="Contact direct">
-                  <FooterLink href="#contact">Coordonnées complètes</FooterLink>
-                  <FooterLink
-                    href="https://wa.me/41791234567?text=Bonjour%20Manu!"
+                {site.footer.categories.map((category) => (
+                  <FooterCategory key={category.title} title={category.title}>
+                    {category.links.map((link) => (
+                      <FooterLink key={link.label} href={link.href}>
+                        {link.label}
+                      </FooterLink>
+                    ))}
+                  </FooterCategory>
+                ))}
+              </>
+            }
+            fineprint={site.footer.fineprint}
+            socialLinks={
+              <>
+                {site.footer.socials.map((social) => (
+                  <SocialLink
+                    key={social.name}
+                    href={social.url}
+                    name={social.name}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    WhatsApp : +41 79 123 45 67
-                  </FooterLink>
-                  <FooterLink href="mailto:contact@manu-and-the-dogs.ch">contact@manu-and-the-dogs.ch</FooterLink>
-                  <FooterLink href="https://instagram.com/manuandthedogs" target="_blank" rel="noopener noreferrer">
-                    Instagram @manuandthedogs
-                  </FooterLink>
-                </FooterCategory>
-              </>
-            }
-            fineprint={`© ${new Date().getFullYear()} Manu & the Dogs. Tous droits réservés.`}
-            socialLinks={
-              <>
-                <SocialLink
-                  href="https://wa.me/41791234567?text=Bonjour%20Manu!"
-                  name="WhatsApp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <WhatsAppIcon className="size-5" />
-                </SocialLink>
-                <SocialLink
-                  href="https://instagram.com/manuandthedogs"
-                  name="Instagram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <InstagramIcon className="size-5" />
-                </SocialLink>
+                    {social.icon === 'whatsapp' ? <WhatsAppIcon className="size-5" /> : <InstagramIcon className="size-5" />}
+                  </SocialLink>
+                ))}
               </>
             }
           />

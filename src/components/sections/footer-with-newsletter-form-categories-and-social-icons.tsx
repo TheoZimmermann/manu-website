@@ -2,8 +2,8 @@ import Link from 'next/link'
 
 import { clsx } from 'clsx/lite'
 import type { ComponentProps, ReactNode } from 'react'
+import { Blob } from '../elements/blob'
 import { Container } from '../elements/container'
-import { ArrowNarrowRightIcon } from '../icons/arrow-narrow-right-icon'
 
 export function FooterCategory({ title, children, ...props }: { title: ReactNode } & ComponentProps<'div'>) {
   return (
@@ -44,38 +44,6 @@ export function SocialLink({
   )
 }
 
-export function NewsletterForm({
-  headline,
-  subheadline,
-  className,
-  ...props
-}: {
-  headline: ReactNode
-  subheadline: ReactNode
-} & ComponentProps<'form'>) {
-  return (
-    <form className={clsx('flex max-w-sm flex-col gap-2', className)} {...props}>
-      <p>{headline}</p>
-      <div className="flex flex-col gap-4 text-primary-200">{subheadline}</div>
-      <div className="flex items-center border-b border-white/20 py-2 has-[input:focus]:border-white">
-        <input
-          type="email"
-          placeholder="Email"
-          aria-label="Email"
-          className="flex-1 text-white placeholder:text-primary-300 bg-transparent focus:outline-hidden"
-        />
-        <button
-          type="submit"
-          aria-label="Subscribe"
-          className="relative inline-flex size-7 items-center justify-center rounded-full after:absolute after:-inset-2 hover:bg-white/10 after:pointer-fine:hidden text-white"
-        >
-          <ArrowNarrowRightIcon />
-        </button>
-      </div>
-    </form>
-  )
-}
-
 export function FooterWithNewsletterFormCategoriesAndSocialIcons({
   cta,
   links,
@@ -90,9 +58,11 @@ export function FooterWithNewsletterFormCategoriesAndSocialIcons({
   socialLinks?: ReactNode
 } & ComponentProps<'footer'>) {
   return (
-    <footer className={clsx('pt-16', className)} {...props}>
-      <div className="bg-primary-800 py-16 text-white">
-        <Container className="flex flex-col gap-16">
+    <footer className={clsx(className)} {...props}>
+      <div className="relative overflow-hidden bg-primary-800 py-16 text-white">
+        <Blob className="absolute -top-16 -right-16 size-[28rem] rotate-12 text-white/5" />
+        <Blob className="absolute -bottom-32 -left-20 size-[24rem] -rotate-12 text-secondary-400/10" />
+        <Container className="relative flex flex-col gap-16">
           <div className="grid grid-cols-1 gap-x-6 gap-y-16 text-sm/7 lg:grid-cols-2">
             {cta}
             <nav className="grid grid-cols-2 gap-6 sm:has-[>:last-child:nth-child(3)]:grid-cols-3 sm:has-[>:nth-child(5)]:grid-cols-3 md:has-[>:last-child:nth-child(4)]:grid-cols-4 lg:max-xl:has-[>:last-child:nth-child(4)]:grid-cols-2">

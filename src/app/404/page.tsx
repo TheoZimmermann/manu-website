@@ -6,11 +6,11 @@ export default function Page() {
   return (
     <>
       <HeroSimpleCentered
-        headline="Page not found"
-        subheadline={<p>Sorry, but the page you were looking for could not be found.</p>}
+        headline="Page introuvable"
+        subheadline={<p>Désolé, la page que vous cherchez n’existe pas ou a été déplacée.</p>}
         cta={
           <Link href="/">
-            Go back home <ArrowNarrowRightIcon />
+            Retour à l’accueil <ArrowNarrowRightIcon />
           </Link>
         }
       />

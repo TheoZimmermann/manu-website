@@ -3,85 +3,76 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
-import { ButtonLink } from '@/components/elements/button'
 import { InstagramIcon } from '@/components/icons/social/instagram-icon'
 import { WhatsAppIcon } from '@/components/icons/social/whatsapp-icon'
+import type { NavLink } from '@/lib/content'
 import Image from 'next/image'
 
-const NAV_ITEMS = [
-  { href: '#promenades', id: 'promenades', label: 'Promenades' },
-  { href: '#garde', id: 'garde', label: 'Garde' },
-  { href: '#reguliers', id: 'reguliers', label: 'Les Réguliers' },
-  { href: '#a-propos', id: 'a-propos', label: 'À propos' },
-  { href: '#contact', id: 'contact', label: 'Contact' },
-]
-
 export function SiteHeader({
-  whatsappNumber = '+41 79 123 45 67',
-  whatsappUrl = 'https://wa.me/41791234567?text=Bonjour%20Manu,%20je%20souhaiterais%20des%20renseignements%20pour%20mon%20chien.',
-  instagramUrl = 'https://instagram.com/manuandthedogs',
+  navItems,
+  whatsappNumber,
+  whatsappUrl,
+  instagramUrl,
 }: {
-  whatsappNumber?: string
-  whatsappUrl?: string
-  instagramUrl?: string
+  navItems: NavLink[]
+  whatsappNumber: string
+  whatsappUrl: string
+  instagramUrl: string
 }) {
   const [activeSection, setActiveSection] = useState<string>('')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  // Scrollspy implementation
+  // Scrollspy — navItems is in page order, so the first section whose top
+  // passes the header line wins.
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 140
-      const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean) as HTMLElement[]
+      const sections = navItems.map((item) => document.getElementById(item.id)).filter(Boolean) as HTMLElement[]
+      if (sections.length === 0) return
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i]
-        if (section.offsetTop <= scrollPosition) {
-          setActiveSection(section.id)
-          return
+      // At the very bottom of the page, always highlight the last section
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        setActiveSection(sections[sections.length - 1].id)
+        return
+      }
+
+      const headerLine = window.scrollY + 140
+      let current = ''
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top + window.scrollY <= headerLine) {
+          current = section.id
+        } else {
+          break
         }
       }
-
-      if (window.scrollY < 200) {
-        setActiveSection('')
-      }
+      setActiveSection(current)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [navItems])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-primary-700/60 bg-primary-600/95 backdrop-blur-md text-white shadow-sm">
-      <nav aria-label="Navigation principale">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          {/* Logo */}
-          <div className="flex shrink-0 items-center">
-            <Link href="/" aria-label="Accueil Manu & the Dogs">
-              <Image
-                src="/img/logos/logo_letter.svg"
-                alt="Manu & the Dogs"
-                width={220}
-                height={164}
-                priority
-                className="h-14 w-auto"
-              />
-            </Link>
-          </div>
-
-          {/* Desktop Navigation Links - Always on one line, with Scrollspy */}
-          <div className="hidden flex-nowrap items-center gap-5 whitespace-nowrap lg:flex xl:gap-8 font-sans">
-            {NAV_ITEMS.map((item) => {
+    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-7 font-sans">
+      <div className="relative mx-auto w-full max-w-5xl">
+        {/* The bar — the logo hangs off its left end, outside the pill */}
+        <nav
+          aria-label="Navigation principale"
+          className="flex h-16 w-full items-center rounded-full bg-white/95 pr-3 pl-32 shadow-lg shadow-primary-950/10 ring-1 ring-primary-950/5 backdrop-blur sm:pl-36"
+        >
+          {/* Desktop Navigation Links - centered */}
+          <div className="hidden flex-1 flex-wrap items-center justify-center gap-1 whitespace-nowrap lg:flex">
+            {navItems.map((item) => {
               const isActive = activeSection === item.id
               return (
                 <a
                   key={item.id}
                   href={item.href}
-                  className={`text-sm tracking-wide transition ${isActive
-                    ? 'font-bold text-secondary-400 underline decoration-secondary-500 decoration-3 underline-offset-8'
-                    : 'font-normal text-primary-100 hover:text-white'
-                    }`}
+                  className={`rounded-full px-3.5 py-1.5 text-sm ${
+                    isActive
+                      ? 'bg-primary-600 text-white'
+                      : 'text-primary-700 hover:bg-primary-50 hover:text-primary-800'
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -89,51 +80,36 @@ export function SiteHeader({
             })}
           </div>
 
-          {/* Desktop Actions - WhatsApp with full phone number on one line */}
-          <div className="hidden flex-nowrap items-center gap-3 whitespace-nowrap sm:flex xl:gap-4 font-sans">
-            {/* WhatsApp Link displaying full number */}
+          {/* Desktop Actions */}
+          <div className="flex flex-1 items-center justify-end gap-2 lg:flex-none">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white shadow-2xs transition hover:border-secondary-400 hover:bg-white/20"
+              className="hidden items-center gap-2 rounded-full border border-primary-100 bg-primary-50 px-3.5 py-1.5 text-xs whitespace-nowrap text-primary-800 hover:bg-primary-100 sm:inline-flex"
               title="Discuter sur WhatsApp"
             >
               <WhatsAppIcon className="size-4 shrink-0 text-[#25D366]" />
-              <span className="font-mono text-xs">{whatsappNumber}</span>
+              {whatsappNumber}
             </a>
 
-            {/* Instagram Link */}
             <a
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="inline-flex size-8 items-center justify-center rounded-full text-primary-100 transition hover:bg-white/15 hover:text-white"
+              className="hidden size-9 items-center justify-center rounded-full text-surface-500 hover:bg-primary-50 hover:text-primary-700 sm:inline-flex"
             >
               <InstagramIcon className="size-4" />
             </a>
 
-
-          </div>
-
-          {/* Mobile Actions: Phone icon + Hamburger button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-2xs"
-            >
-              <WhatsAppIcon className="size-4 text-[#25D366]" />
-            </a>
-
+            {/* Mobile: Hamburger button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Ouvrir le menu"
-              className="inline-flex rounded-full p-2 text-white hover:bg-white/10"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex size-10 items-center justify-center rounded-full text-primary-700 hover:bg-primary-50 lg:hidden"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="size-6">
                 <path
@@ -144,41 +120,57 @@ export function SiteHeader({
               </svg>
             </button>
           </div>
-        </div>
+        </nav>
 
-        {/* Mobile menu dropdown */}
+        {/* Logo — hangs outside the bar, overlapping its left end */}
+        <Link
+          href="/"
+          aria-label="Homepage"
+          className="absolute top-1/2 -left-3 z-10 -translate-y-1/2 transition-transform duration-300 hover:-rotate-6 hover:scale-105"
+        >
+          <Image
+            src="/img/logos/logo_sticker.svg"
+            alt="Manu &amp; Dogs"
+            width={232}
+            height={204}
+            preload
+            className="h-22 w-auto drop-shadow-md sm:h-26"
+          />
+        </Link>
+
+        {/* Mobile menu — floating panel below the pill */}
         {mobileMenuOpen && (
-          <div className="border-b border-primary-700 bg-primary-700 px-6 py-6 lg:hidden">
-            <div className="flex flex-col gap-4 font-sans">
-              {NAV_ITEMS.map((item) => (
+          <div className="absolute inset-x-0 top-full mx-auto mt-3 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-primary-950/5 lg:hidden">
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-lg transition ${activeSection === item.id
-                    ? 'font-bold text-secondary-400'
-                    : 'text-primary-100 hover:text-white'
-                    }`}
+                  className={`rounded-2xl px-4 py-2.5 text-lg ${
+                    activeSection === item.id
+                      ? 'bg-primary-600 text-white'
+                      : 'text-primary-700 hover:bg-primary-50 hover:text-primary-800'
+                  }`}
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="mt-2 flex flex-col gap-3 border-t border-primary-600 pt-4">
+              <div className="mt-3 flex flex-col gap-3 border-t border-surface-200 pt-4">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm font-semibold text-white"
+                  className="flex items-center gap-2 px-4 text-sm font-semibold text-primary-800"
                 >
-                  <WhatsAppIcon className="size-5 text-[#25D366]" />
+                  <WhatsAppIcon className="size-5 shrink-0 text-[#25D366]" />
                   <span>WhatsApp : {whatsappNumber}</span>
                 </a>
-
               </div>
             </div>
           </div>
         )}
-      </nav>
+      </div>
     </header>
   )
 }

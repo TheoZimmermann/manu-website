@@ -1,33 +1,42 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Bulky';
+  src: url('/fonts/Bulky.woff2') format('woff2'), url('/fonts/Bulky.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-display: 'Titan One', 'Fredoka', cursive, sans-serif;
+  --font-display: 'Bulky', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Primary: Forest Pine Green (#2E4A3F) */
-  --color-primary-50: #F3F7F5;
-  --color-primary-100: #E3EDE8;
-  --color-primary-200: #C7DCD2;
-  --color-primary-300: #9EC1B1;
-  --color-primary-400: #5C8F7A;
-  --color-primary-500: #3E6656;
-  --color-primary-600: #2E4A3F;
-  --color-primary-700: #243B32;
-  --color-primary-800: #1B2B25;
-  --color-primary-900: #121C18;
-  --color-primary-950: #0A100E;
+  /* Primary: Forest Deep Green (#0F4927) */
+  --color-primary-50: #F1F8F4;
+  --color-primary-100: #DFEEE6;
+  --color-primary-200: #C1DECF;
+  --color-primary-300: #95C6AD;
+  --color-primary-400: #5EA887;
+  --color-primary-500: #2F7F5A;
+  --color-primary-600: #0F4927;
+  --color-primary-700: #0D3B20;
+  --color-primary-800: #0A2D18;
+  --color-primary-900: #072212;
+  --color-primary-950: #04150B;
 
-  /* Secondary: Golden Amber (#F59E0B) */
-  --color-secondary-50: #FFFBEB;
-  --color-secondary-100: #FEF3C7;
-  --color-secondary-200: #FDE68A;
-  --color-secondary-300: #FCD34D;
-  --color-secondary-400: #FBBF24;
-  --color-secondary-500: #F59E0B;
-  --color-secondary-600: #D97706;
-  --color-secondary-700: #B45309;
-  --color-secondary-800: #92400E;
-  --color-secondary-900: #78350F;
+  /* Secondary: Manu Orange (#F98E2D) */
+  --color-secondary-50: #FEF8EF;
+  --color-secondary-100: #FCEED4;
+  --color-secondary-200: #FBD9A9;
+  --color-secondary-300: #F9BE72;
+  --color-secondary-400: #F8A24A;
+  --color-secondary-500: #F98E2D;
+  --color-secondary-600: #DB721A;
+  --color-secondary-700: #B75A16;
+  --color-secondary-800: #934617;
+  --color-secondary-900: #773A17;
+  --color-secondary-950: #401D09;
 
   /* Main Neutral / Gray-Whiteish (#F5F5F5) */
   --color-surface-50: #FAFAFA;
@@ -43,12 +52,23 @@
   --color-surface-950: #141414;
 }
 
+/* Accent — the lettering family of the logo: Brother 1816 Printed (via Adobe Fonts) */
+@utility font-accent {
+  font-family: 'brother-1816-printed', 'Bulky', sans-serif;
+  font-weight: 900;
+}
+
+@utility font-accent-bold {
+  font-family: 'brother-1816-printed', 'Bulky', sans-serif;
+  font-weight: 700;
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--color-surface-100);
-    --scroll-padding-top: 0;
+    --scroll-padding-top: 7rem;
     scroll-padding-top: var(--scroll-padding-top);
 
     @variant dark {
