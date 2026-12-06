@@ -12,13 +12,12 @@ heading: Les Réguliers qui partagent nos journées.
 # genre : mâle ou femelle
 dogs:
   - name: Azor
-    breed: Croisé Berger
+    breed: Berger croisé
     gender: mâle
-    age: 4 ans
+    age: 5 ans
     personality: >-
-      Azor est le charmeur de la bande. Toujours partant pour une nouvelle
-      aventure, il pose patte sur le premier tronc venu pour mieux observer
-      son royaume.
+      Azor est le charmeur mystérieux de la bande. Toujours partant pour une nouvelle
+      aventure, il favorise normalement l'exploration aux interactions intenses, mais certains copains ont su attiser son intérêt pour le jeu... 
     photo:
       src: /img/dogs/azor.jpeg
       alt: Azor, croisé berger mâle, assis sur une souche en forêt
@@ -26,10 +25,10 @@ dogs:
   - name: Bianca
     breed: Spitz Japonais
     gender: femelle
-    age: 6 mois
+    age: 9 mois
     personality: >-
-      Blanche immaculée et adorablement fière, Bianca sait très bien qu'elle
-      est la plus belle de la troupe — et ne cherche pas à le dissimuler.
+      Blanche immaculée et adorablement fière, Bianca est parfaitement conciente de son charme, et ne cherche pas à le dissumuler. 
+      En revanche, elle ne s'interdit pas pour autant des moments de jeux avec ses copains, quitte à altérer l'état de son pelage de début de journée...
     photo:
       src: /img/dogs/bianca.jpeg
       alt: Bianca la Spitz Japonais femelle
@@ -39,20 +38,18 @@ dogs:
     gender: mâle
     age: 2 ans
     personality: >-
-      Eddy organise, supervise et arbitre. Il vous regarde avec une intensité
-      déconcertante et semble toujours avoir un plan d'action en tête.
+      Eddy commence doux en analysant la composition de la meute du jour. C'est seulement dans un deuxième tempsqu'il déploie son potentiel et s'assure d'épuiser toute son énergie ainsi que celle de ses copains. Parfois même celle du promeneur...
     photo:
       src: /img/dogs/eddy.jpeg
       alt: Eddy le Border Collie mix mâle, assis sur des bûches
 
   - name: Sky
-    breed: Shih Tzu
+    breed: Shi'Tzu
     gender: mâle
     age: 12 ans
     personality: >-
-      Sky a tout vu, tout vécu. Doyen de la troupe, il se déplace avec une
-      dignité royale et reçoit les hommages qui lui sont dus avec une grâce
-      infinie.
+      Sky a tout vu et tout vécu. Doyen de la troupe, il maîtrise toutes les langues canines qui existent et 
+      communique efficacement avec ses copains pour obtenir ce qu'il désire réellement en promenade : la paix.
     photo:
       src: /img/dogs/sky.jpeg
       alt: Sky le Shih Tzu mâle
@@ -60,10 +57,10 @@ dogs:
   - name: Athéna
     breed: Cavalier King Charles
     gender: femelle
-    age: 9 mois
+    age: 10 mois
     personality: >-
-      Athéna est aussi douce que mignonne. Elle glisse partout, se colle à
-      tout le monde et adore s'endormir sur les pieds de Manu.
+      Athéna est aussi douce que mignonne. Elle se faufile partout, à une vitesse impressionante et
+      a appris à attendrir ses copains. A la maison, elle se fait très discrète, à part lorsqu'elle dort et fait retentir son ronflement difficilement associable à son physique...
     photo:
       src: /img/dogs/athena.jpeg
       alt: Athéna le Cavalier King Charles femelle
@@ -73,9 +70,8 @@ dogs:
     gender: femelle
     age: 2 ans
     personality: >-
-      Maika est attentive, élégante et profondément empathique. Elle sent
-      quand quelqu'un a besoin d'un câlin et se propose spontanément comme
-      thérapie.
+      Maika est attentive, sportive et élégante. Elle sent quand un copain a besoin d'un câlin 
+      et se propose spontanément comme partenaire de catch.
     photo:
       src: /img/dogs/maika.jpeg
       alt: Maika le Berger Blanc Suisse femelle
@@ -83,5 +79,5 @@ dogs:
 ---
 
 Quelques-uns des merveilleux compagnons que Manu accompagne chaque semaine, sous l'œil attentif de
-Bloown — sa propre chienne et working dog de la troupe, qui veille à ce que tout le monde reste sage,
+Bloown — sa propre chienne assistante, qui veille à ce que la meute reste sage,
 sociable et adorable. Passez sur une carte pour en savoir plus sur leur personnalité.
