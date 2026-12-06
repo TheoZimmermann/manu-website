@@ -15,15 +15,15 @@ photo:
 
 # Trois cartes de chiffres clés
 stats:
-  - value: 3 à 4
+  - value: 4 à 5
     description: >-
       chiens maximum par promenade collective, pour une vigilance continue.
-  - value: 0 cage
+  - value: 0 box
     description: >-
-      vie au salon, paniers douillets et jardin clos sécurisé.
+      vie au salon, paniers douillets et nombreuses sorties.
   - value: 100 %
     description: >-
-      transparence, avec un compte-rendu photos et vidéos au quotidien.
+      transparence, avec un compte-rendu régulier par photos/vidéos.
 
 ---
 
