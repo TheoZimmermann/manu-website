@@ -21,27 +21,27 @@ cards:
     text: >-
       La façon la plus simple d'échanger rapidement et de fixer une date de
       rencontre.
-    value: '{number}'
+    value: 'WhatsApp'
     label: Envoyer un message
     waPrefill: >-
       Bonjour Manu, je souhaiterais échanger concernant mon chien.
 
   - icon: mail
-    title: Par courriel
+    title: Par mail
     text: >-
       Pour nous préciser vos dates de vacances ou les particularités de votre
       compagnon.
-    value: contact@manu-and-the-dogs.ch
+    value: manu.barchichat@gmail.com
     label: Écrire un email
-    url: mailto:contact@manu-and-the-dogs.ch
+    url: mailto:manu.barchichat@gmail.com
 
   - icon: instagram
     title: Instagram
     text: >-
       Découvrez les aventures en images, les parcours en forêt et les instants
       complices du jour.
-    value: '@manuandthedogs'
+    value: '@manu_and_dogs'
     label: Voir les photos
-    url: https://instagram.com/manuandthedogs
+    url: https://instagram.com/manu_and_dogs
 
 ---
