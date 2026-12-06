@@ -6,7 +6,7 @@
 
 eyebrow: Prestation garde familiale
 
-heading: Une garde chaleureuse, exactement comme à la maison.
+heading: Une garde chaleureuse, comme à la maison.
 
 photo:
   src: /img/photos/dogs_hanging_around.jpeg
@@ -32,7 +32,7 @@ ctaWaPrefill: >-
 ---
 
 Pas de chenil impersonnel. Votre animal a libre accès aux pièces de vie, dort dans un espace douillet et
-profite d'un jardin clos et sécurisé pour se dégourdir les pattes entre deux siestes.
+profite de sorties régulières et sécurisées pour se dégourdir les pattes entre deux moments de repos.
 
-Pour préserver un cadre apaisé, je n'accueille qu'un tout petit nombre de pensionnaires à la
-fois. Une visite d'adaptation préalable est toujours organisée pour valider son confort.
+Pour préserver un cadre apaisé, je n'accueille qu'un petit nombre de pensionnaires à la
+fois. Une visite d'adaptation préalable est organisée afin valider son confort.
