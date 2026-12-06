@@ -7,11 +7,11 @@ eyebrow: Garde familiale & promenades en nature
 
 # Grand titre — « highlight » est affiché en couleur accentuée
 title: Le plus beau moment de la journée de votre chien, c’est
-highlight: avec nous
+highlight: avec nous!
 
 intro: >-
   Balades ressourçantes en petits groupes dans la forêt et pension chaleureuse
-  à la maison. Sans cage, sans stress — avec un compte-rendu photo chaque soir.
+  à la maison. Sans box, sans stress — avec des photos et vidéos régulières.
 
 # Bouton principal — ouvre WhatsApp avec le message ci-dessous
 ctaPrimary:
@@ -25,7 +25,7 @@ ctaSecondary:
   href: '#promenades'
 
 # Pastille collante sur la photo
-badge: 3 à 4 chiens max par balade
+badge: 4 à 5 chiens max par balade
 
 # Grande photo (portrait) et petite photo chevauchante
 photo:
