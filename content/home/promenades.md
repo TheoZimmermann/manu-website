@@ -18,10 +18,10 @@ services:
       Idéale pour les chiens sociables qui apprécient la dynamique de groupe,
       les jeux et l'exploration partagée en pleine nature.
     points:
-      - Environ 1 h 30 de balade active et stimulante
-      - Petits groupes harmonieux de 3 à 4 chiens maximum
+      - Plus d'une heure de balade active et stimulante
+      - Petits groupes harmonieux de 4 à 5 chiens maximum
+      - Interactions surveillées pour assurer une expérience enrichissante et relaxante
       - Prise en charge et retour à domicile en véhicule sécurisé
-      - Pattes nettoyées et brossage doux au retour
     ctaLabel: Réserver une balade collective
     waPrefill: Bonjour Manu, je suis intéressé(e) par les balades collectives.
     photo:
@@ -29,18 +29,18 @@ services:
       alt: Le groupe d'amis en pleine exploration dans les bois
     # Deux pastilles affichées sur la photo
     badges:
-      - 1 h 30 de balade
-      - 3 à 4 chiens max
+      - min 1h de balade
+      - 4 à 5 chiens max
 
-  - title: Promenade individuelle sur-mesure
+  - title: Promenade sur-mesure
     description: >-
-      Un accompagnement individuel adapté aux chiots, aux chiens aînés ou
-      convalescents ayant besoin d'un rythme calme et personnalisé.
+      Un accompagnement spécialement adapté aux chiots, aux chiens seniors ou
+      présentant certaines anxiétés ayant besoin d'un rythme calme et personnalisé.
     points:
-      - Cadence et parcours ajustés selon la forme du jour
-      - Environnement tranquille favorisant la détente
-      - Repas ou soins administrés sur demande
-      - Compte-rendu photos et vidéos après la sortie
+      - Cadence et parcours ajustés à l'énergie et santé de votre chien
+      - Environnement minutieusement choisi pour favoriser la détente et une expérience positive
+      - Copains sélectionnés avec soin pour être compatibles aux besoins de votre chien
+      - Compte-rendu sur le déroulement de la balade après le retour chez vous
     ctaLabel: Demander une balade solo
     waPrefill: Bonjour Manu, je souhaiterais échanger sur les balades individuelles.
     photo:
