@@ -20,7 +20,7 @@ whatsapp:
   contactPrefill: Bonjour Manu, je souhaiterais des renseignements pour mon chien.
 
 instagram:
-  url: https://instagram.com/manuandthedogs
+  url: https://instagram.com/manu_and_dogs
 
 # Liens du menu de navigation (dans l'ordre d'affichage)
 nav:
@@ -47,7 +47,7 @@ footer:
     Des balades régulières en pleine nature et une garde chaleureuse à la
     maison. Premier échange offert pour faire connaissance avec vous et votre
     chien.
-  ctaButtonLabel: Discuter sur WhatsApp ({number})
+  ctaButtonLabel: Discuter sur WhatsApp
   ctaWaPrefill: Bonjour Manu, j'aimerais faire une première rencontre.
 
   # Colonnes de liens du pied de page
@@ -71,7 +71,7 @@ footer:
       waPrefill: Bonjour Manu !
     - name: Instagram
       icon: instagram
-      url: https://instagram.com/manuandthedogs
+      url: https://instagram.com/manu_and_dogs
 
   # {year} est remplacé par l'année en cours à la construction du site
   fineprint: © {year} Manu & Dogs. Tous droits réservés.
