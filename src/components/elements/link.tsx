@@ -13,7 +13,10 @@ export function Link({
   return (
     <NextLink
       href={href}
-      className={clsx('inline-flex items-center gap-2 text-sm/7 font-medium text-taupe-950 dark:text-white', className)}
+      className={clsx(
+        'inline-flex items-center gap-2 text-sm/7 font-medium text-surface-950 dark:text-white',
+        className,
+      )}
       {...props}
     />
   )

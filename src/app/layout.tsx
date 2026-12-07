@@ -53,67 +53,65 @@ export default async function RootLayout({
         <link rel="stylesheet" href="https://use.typekit.net/dbd8unx.css" />
       </head>
       <body className="min-h-screen bg-surface-100 font-sans text-surface-900 antialiased dark:bg-surface-950 dark:text-surface-50">
-        <>
-          <SiteHeader
-            navItems={site.nav}
-            whatsappNumber={site.whatsapp.number}
-            whatsappUrl={waUrl(site.whatsapp.number, site.whatsapp.contactPrefill)}
-            instagramUrl={site.instagram.url}
-          />
+        <SiteHeader
+          navItems={site.nav}
+          whatsappNumber={site.whatsapp.number}
+          whatsappUrl={waUrl(site.whatsapp.number, site.whatsapp.contactPrefill)}
+          instagramUrl={site.instagram.url}
+        />
 
-          <BloownPeek />
+        <BloownPeek />
 
-          <Main>{children}</Main>
+        <Main>{children}</Main>
 
-          <FooterWithNewsletterFormCategoriesAndSocialIcons
-            id="footer"
-            cta={
-              <div className="space-y-4">
-                <h3 className="font-accent text-2xl tracking-normal text-white">{site.footer.ctaHeading}</h3>
-                <p className="max-w-md text-sm/6 text-primary-200">{site.footer.ctaText}</p>
-                <div className="pt-2">
-                  <ButtonLink
-                    href={site.footer.ctaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="dark:bg-secondary-500 dark:text-surface-950 dark:hover:bg-secondary-400"
-                  >
-                    {site.footer.ctaButtonLabel}
-                  </ButtonLink>
-                </div>
+        <FooterWithNewsletterFormCategoriesAndSocialIcons
+          id="footer"
+          cta={
+            <div className="space-y-4">
+              <h3 className="font-accent text-2xl tracking-normal text-white">{site.footer.ctaHeading}</h3>
+              <p className="max-w-md text-sm/6 text-primary-200">{site.footer.ctaText}</p>
+              <div className="pt-2">
+                <ButtonLink
+                  href={site.footer.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dark:bg-secondary-500 dark:text-surface-950 dark:hover:bg-secondary-400"
+                >
+                  {site.footer.ctaButtonLabel}
+                </ButtonLink>
               </div>
-            }
-            links={
-              <>
-                {site.footer.categories.map((category) => (
-                  <FooterCategory key={category.title} title={category.title}>
-                    {category.links.map((link) => (
-                      <FooterLink key={link.label} href={link.href}>
-                        {link.label}
-                      </FooterLink>
-                    ))}
-                  </FooterCategory>
-                ))}
-              </>
-            }
-            fineprint={site.footer.fineprint}
-            socialLinks={
-              <>
-                {site.footer.socials.map((social) => (
-                  <SocialLink
-                    key={social.name}
-                    href={social.url}
-                    name={social.name}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {social.icon === 'whatsapp' ? <WhatsAppIcon className="size-5" /> : <InstagramIcon className="size-5" />}
-                  </SocialLink>
-                ))}
-              </>
-            }
-          />
-        </>
+            </div>
+          }
+          links={
+            <>
+              {site.footer.categories.map((category) => (
+                <FooterCategory key={category.title} title={category.title}>
+                  {category.links.map((link) => (
+                    <FooterLink key={link.label} href={link.href}>
+                      {link.label}
+                    </FooterLink>
+                  ))}
+                </FooterCategory>
+              ))}
+            </>
+          }
+          fineprint={site.footer.fineprint}
+          socialLinks={
+            <>
+              {site.footer.socials.map((social) => (
+                <SocialLink
+                  key={social.name}
+                  href={social.url}
+                  name={social.name}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {social.icon === 'whatsapp' ? <WhatsAppIcon className="size-5" /> : <InstagramIcon className="size-5" />}
+                </SocialLink>
+              ))}
+            </>
+          }
+        />
       </body>
     </html>
   )
