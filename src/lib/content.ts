@@ -7,8 +7,8 @@ import matter from 'gray-matter'
 /**
  * Contenu éditable dans les fichiers markdown de `content/`.
  * Chaque section correspond à un fichier : content/site.md, content/home/*.md
- * Modifier un fichier puis committer suffit à mettre le site à jour
- * (rebuild GitHub Pages sur push sur main).
+ * Modifier un fichier puis lancer `npm run deploy` (build + wrangler deploy)
+ * suffit à mettre le site à jour.
  */
 
 const CONTENT_DIR = path.join(process.cwd(), 'content')

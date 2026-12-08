@@ -1,0 +1,10 @@
+// Site statique : le dossier `out/` (produit par `next build`) est servi comme
+// assets statiques par Cloudflare. Aucun code serveur, aucune exécution Worker.
+// URL inconnue → sert `404.html` avec un statut 404.
+{
+  "name": "manu-website",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+  },
+}
