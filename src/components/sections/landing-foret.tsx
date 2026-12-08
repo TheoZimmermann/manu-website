@@ -74,8 +74,7 @@ function HeroSection({ hero }: { hero: HeroContent }) {
           <p className="font-accent-bold text-lg/7 text-secondary-600">{hero.eyebrow}</p>
 
           <h1 className="max-w-[18ch] font-accent text-4xl text-balance text-primary-800 sm:text-6xl">
-            {hero.title}{' '}
-            <span className="text-secondary-500">{hero.highlight}</span>.
+            {hero.title} <span className="text-secondary-500">{hero.highlight}</span>.
           </h1>
 
           <p className="max-w-[48ch] text-lg/8 text-pretty text-surface-700">{hero.intro}</p>
@@ -102,8 +101,8 @@ function HeroSection({ hero }: { hero: HeroContent }) {
             <Image
               src={hero.photo.src}
               alt={hero.photo.alt}
-              width={1200}
-              height={1600}
+              width={1000}
+              height={1333}
               preload
               className="size-full object-cover"
             />
@@ -112,8 +111,8 @@ function HeroSection({ hero }: { hero: HeroContent }) {
             <Image
               src={hero.photoSecondary.src}
               alt={hero.photoSecondary.alt}
-              width={1600}
-              height={900}
+              width={800}
+              height={450}
               className="aspect-16/10 w-full object-cover"
             />
           </div>
@@ -168,7 +167,9 @@ function AboutSection({ about }: { about: AboutContent }) {
                     index === 0 ? 'rotate-12' : index === 1 ? '-rotate-12 text-secondary-200' : 'rotate-45'
                   }`}
                 />
-                <dt className={`relative font-accent text-2xl ${index % 2 === 0 ? 'text-primary-800' : 'text-secondary-700'}`}>
+                <dt
+                  className={`relative font-accent text-2xl ${index % 2 === 0 ? 'text-primary-800' : 'text-secondary-700'}`}
+                >
                   {stat.value}
                 </dt>
                 <dd className="relative text-sm/6 text-pretty text-surface-700">{stat.description}</dd>

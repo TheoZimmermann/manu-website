@@ -29,10 +29,10 @@ badge: 4 à 5 chiens max par balade
 
 # Grande photo (portrait) et petite photo chevauchante
 photo:
-  src: /img/photos/bloown_friends_lake.jpeg
+  src: /img/photos/bloown_friends_lake.webp
   alt: Quatre chiens complices posant sur les rochers au bord du lac
 photoSecondary:
-  src: /img/photos/dogs_in_river.jpeg
+  src: /img/photos/dogs_in_river.webp
   alt: La troupe qui barbotte dans la rivière
 
 ---

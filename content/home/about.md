@@ -10,7 +10,7 @@ eyebrow: À propos de Manu
 heading: Une approche sereine, fondée sur la confiance et l’écoute.
 
 photo:
-  src: /img/photos/manu_chilling_with_dogs.jpeg
+  src: /img/photos/manu_chilling_with_dogs.webp
   alt: Manu détendu, entouré de chiens apaisés
 
 # Trois cartes de chiffres clés

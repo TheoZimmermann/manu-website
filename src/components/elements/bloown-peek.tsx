@@ -116,10 +116,10 @@ export function BloownPeek() {
             }}
           >
             <Image
-              src="/img/avatars/bloown_3d.png"
+              src="/img/avatars/bloown_3d.webp"
               alt=""
-              width={1344}
-              height={896}
+              width={768}
+              height={512}
               preload
               className="w-full drop-shadow-2xl"
             />

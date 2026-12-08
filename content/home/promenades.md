@@ -25,7 +25,7 @@ services:
     ctaLabel: Réserver une balade collective
     waPrefill: Bonjour Manu, je suis intéressé(e) par les balades collectives.
     photo:
-      src: /img/photos/bloown_friends_woods.jpeg
+      src: /img/photos/bloown_friends_woods.webp
       alt: Le groupe d'amis en pleine exploration dans les bois
     # Deux pastilles affichées sur la photo
     badges:
@@ -44,7 +44,7 @@ services:
     ctaLabel: Demander une balade solo
     waPrefill: Bonjour Manu, je souhaiterais échanger sur les balades individuelles.
     photo:
-      src: /img/photos/bloown_autumn.jpeg
+      src: /img/photos/bloown_autumn.webp
       alt: Balade sereine en forêt automnale
     badges:
       - Rythme doux

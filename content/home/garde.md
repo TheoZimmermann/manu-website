@@ -9,7 +9,7 @@ eyebrow: Prestation garde familiale
 heading: Une garde chaleureuse, comme à la maison.
 
 photo:
-  src: /img/photos/dogs_hanging_around.jpeg
+  src: /img/photos/dogs_hanging_around.webp
   alt: Chiens se détendant ensemble après la promenade
 
 # Icônes disponibles : sun, moon
