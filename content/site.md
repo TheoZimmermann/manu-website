@@ -36,6 +36,9 @@ nav:
   - id: reguliers
     href: '#reguliers'
     label: Les Réguliers
+  - id: tarifs
+    href: '#tarifs'
+    label: Tarifs
   - id: contact
     href: '#contact'
     label: Contact
@@ -58,6 +61,7 @@ footer:
         - { href: '#promenades', label: Balades individuelles }
         - { href: '#garde', label: Garde familiale de jour }
         - { href: '#garde', label: Pension vacances & week-ends }
+        - { href: '#tarifs', label: Tarifs }
     - title: La Troupe
       links:
         - { href: '#reguliers', label: Les Réguliers }

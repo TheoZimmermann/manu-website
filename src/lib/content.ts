@@ -83,6 +83,22 @@ export type GardeContent = {
   bodyHtml: string
 }
 
+export type TarifPlan = {
+  title: string
+  price: string
+  description: string
+  ctaLabel: string
+  ctaHref: string
+}
+
+export type TarifsContent = {
+  eyebrow: string
+  heading: string
+  intro: string
+  note: string
+  plans: TarifPlan[]
+}
+
 export type Dog = {
   name: string
   breed: string
@@ -229,6 +245,20 @@ export function loadGarde(number: string): GardeContent {
     ctaLabel: data.ctaLabel as string,
     ctaHref: waUrl(number, data.ctaWaPrefill as string),
     bodyHtml: markdownToHtml(body),
+  }
+}
+
+export function loadTarifs(number: string): TarifsContent {
+  const { data } = readSection('home/tarifs.md')
+  const plans = (data.plans as (Omit<TarifPlan, 'ctaHref'> & { waPrefill: string })[]).map(
+    ({ waPrefill, ...plan }) => ({ ...plan, ctaHref: waUrl(number, waPrefill) }),
+  )
+  return {
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    intro: data.intro as string,
+    note: data.note as string,
+    plans,
   }
 }
 

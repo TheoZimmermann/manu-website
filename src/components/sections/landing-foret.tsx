@@ -19,12 +19,14 @@ import {
   loadPromenades,
   loadReguliers,
   loadSite,
+  loadTarifs,
   type AboutContent,
   type ContactContent,
   type GardeContent,
   type HeroContent,
   type PromenadesContent,
   type ReguliersContent,
+  type TarifsContent,
 } from '@/lib/content'
 
 const BLOB_PATH_D =
@@ -377,6 +379,67 @@ function ReguliersSection({ reguliers }: { reguliers: ReguliersContent }) {
   )
 }
 
+function TarifsSection({ tarifs }: { tarifs: TarifsContent }) {
+  return (
+    <section id="tarifs" className="bg-surface-50 py-16 sm:py-24">
+      <Container className="flex flex-col gap-12 sm:gap-16">
+        <div className="flex flex-col gap-4">
+          <p className="font-accent-bold text-lg/7 text-secondary-500">{tarifs.eyebrow}</p>
+          <h2 className="max-w-[24ch] font-accent text-3xl text-balance text-primary-800 sm:text-4xl">
+            {tarifs.heading}
+          </h2>
+          <p className="max-w-[56ch] text-base/7 text-pretty text-surface-700">{tarifs.intro}</p>
+        </div>
+
+        <ul role="list" className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+          {tarifs.plans.map((plan, index) => (
+            <li
+              key={plan.title}
+              className={`relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl p-6 ${
+                index % 2 === 0 ? 'bg-primary-100' : 'bg-secondary-100'
+              }`}
+            >
+              <Blob
+                aria-hidden="true"
+                className={`absolute -top-9 -right-7 size-28 ${
+                  index % 2 === 0 ? 'rotate-12 text-primary-200' : '-rotate-12 text-secondary-200'
+                }`}
+              />
+              <div className="relative flex flex-col gap-3">
+                <h3
+                  className={`font-accent text-xl ${
+                    index % 2 === 0 ? 'text-primary-800' : 'text-secondary-700'
+                  }`}
+                >
+                  {plan.title}
+                </h3>
+                <p
+                  className={`font-accent text-4xl tabular-nums ${
+                    index % 2 === 0 ? 'text-primary-800' : 'text-secondary-700'
+                  }`}
+                >
+                  {plan.price}
+                </p>
+                <p className="text-base/7 text-pretty text-surface-700">{plan.description}</p>
+              </div>
+              <ButtonLink
+                href={plan.ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative self-start"
+              >
+                {plan.ctaLabel}
+              </ButtonLink>
+            </li>
+          ))}
+        </ul>
+
+        <p className="text-base/6 text-surface-600 sm:text-sm/6">{tarifs.note}</p>
+      </Container>
+    </section>
+  )
+}
+
 function ContactSection({ contact }: { contact: ContactContent }) {
   return (
     <section id="contact" className="relative overflow-clip bg-primary-600 py-16 text-white sm:py-24">
@@ -436,6 +499,7 @@ export async function LandingForet() {
   const promenades = loadPromenades(whatsapp.number)
   const garde = loadGarde(whatsapp.number)
   const reguliers = loadReguliers()
+  const tarifs = loadTarifs(whatsapp.number)
   const contact = loadContact(whatsapp.number)
 
   return (
@@ -449,6 +513,8 @@ export async function LandingForet() {
       <GardeSection garde={garde} />
 
       <ReguliersSection reguliers={reguliers} />
+
+      <TarifsSection tarifs={tarifs} />
 
       <ContactSection contact={contact} />
     </>
