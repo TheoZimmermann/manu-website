@@ -3,6 +3,7 @@
 // URL inconnue → sert `404.html` avec un statut 404.
 {
   "name": "manu-website",
+  "compatibility_date": "2026-12-03",
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",
