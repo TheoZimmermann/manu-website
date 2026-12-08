@@ -2,18 +2,16 @@
 # ============================================================
 # Contenu global du site — SEO, navigation, en-tête, pied de page
 # Modifiez ce fichier, puis commitez : le site est reconstruit
-# automatiquement et publié sur Cloudflare.
+# automatiquement et publié sur GitHub Pages.
 # ============================================================
 
 # Métadonnées pour Google et les réseaux sociaux
-# (affichées dans les résultats Google : mot-clé géographique d'abord,
-# marque à la fin ; description ~150-160 caractères)
 metadata:
-  title: Promeneur de chiens à Lausanne & Crissier | Manu & Dogs
+  title: Manu & Dogs — Promenades et Garde Familiale de Chiens
   description: >-
-    Promenades en petits groupes en pleine nature et garde familiale à
-    domicile à Crissier, près de Lausanne. Première rencontre offerte et
-    sans engagement.
+    Service bienveillant et attentif de promenades en pleine nature et garde
+    familiale à domicile pour vos chiens. Petits groupes, suivi personnalisé
+    et confiance.
 
 # Numéro WhatsApp — utilisé partout sur le site ({number} dans les textes)
 whatsapp:

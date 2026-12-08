@@ -31,7 +31,7 @@ dogs:
       En revanche, elle ne s'interdit pas pour autant des moments de jeux avec ses copains, quitte à altérer l'état de son pelage de début de journée...
     photo:
       src: /img/dogs/bianca.webp
-      alt: Bianca, spitz japonais blanc, assise dans une prairie ensoleillée
+      alt: Bianca la Spitz Japonais femelle
 
   - name: Eddy
     breed: Border Collie mix
@@ -52,7 +52,7 @@ dogs:
       communique efficacement avec ses copains pour obtenir ce qu'il désire réellement en promenade : la paix.
     photo:
       src: /img/dogs/sky.webp
-      alt: Sky, shih tzu noir, debout dans l'herbe avec son harnais
+      alt: Sky le Shih Tzu mâle
 
   - name: Athéna
     breed: Cavalier King Charles
@@ -63,7 +63,7 @@ dogs:
       a appris à attendrir ses copains. A la maison, elle se fait très discrète, à part lorsqu'elle dort et fait retentir son ronflement difficilement associable à son physique...
     photo:
       src: /img/dogs/athena.webp
-      alt: Athéna, cavalier King Charles, assise dans l'herbe d'une prairie
+      alt: Athéna le Cavalier King Charles femelle
 
   - name: Maika
     breed: Berger Blanc Suisse
@@ -74,7 +74,7 @@ dogs:
       et se propose spontanément comme partenaire de catch.
     photo:
       src: /img/dogs/maika.webp
-      alt: Maika, berger blanc suisse, fière au sommet d'une souche en forêt
+      alt: Maika le Berger Blanc Suisse femelle
 
 ---
 

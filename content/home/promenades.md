@@ -8,9 +8,8 @@ eyebrow: Prestation promenades
 heading: Des balades adaptées au rythme de chaque chien.
 
 intro: >-
-  Sentiers forestiers, espaces ouverts et stimulation olfactive naturelle,
-  autour de Crissier et de Lausanne. Votre chien se dépense en toute sérénité
-  avec des copains compatibles.
+  Sentiers forestiers, espaces ouverts et stimulation olfactive naturelle.
+  Votre chien se dépense en toute sérénité avec des copains compatibles.
 
 # Les deux prestations, affichées dans l'ordre
 services:

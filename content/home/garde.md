@@ -31,7 +31,7 @@ ctaWaPrefill: >-
 
 ---
 
-Pas de chenil impersonnel. Dans notre maison de Crissier, votre animal a libre accès aux pièces de vie, dort dans un espace douillet et
+Pas de chenil impersonnel. Votre animal a libre accès aux pièces de vie, dort dans un espace douillet et
 profite de sorties régulières et sécurisées pour se dégourdir les pattes entre deux moments de repos.
 
 Pour préserver un cadre apaisé, je n'accueille qu'un petit nombre de pensionnaires à la
