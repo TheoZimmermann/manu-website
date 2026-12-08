@@ -1,5 +1,5 @@
-import { ButtonLink } from '@/components/elements/button'
 import { BloownPeek } from '@/components/elements/bloown-peek'
+import { ButtonLink } from '@/components/elements/button'
 import { Main } from '@/components/elements/main'
 import { InstagramIcon } from '@/components/icons/social/instagram-icon'
 import { WhatsAppIcon } from '@/components/icons/social/whatsapp-icon'
@@ -10,15 +10,45 @@ import {
   SocialLink,
 } from '@/components/sections/footer-with-newsletter-form-categories-and-social-icons'
 import { SiteHeader } from '@/components/sections/site-header'
+import { StructuredData } from '@/components/seo/structured-data'
 import { loadSite, waUrl } from '@/lib/content'
 import type { Metadata } from 'next'
 import './globals.css'
 
+const SITE_URL = 'https://manu-and-dogs.ch'
+
 export function generateMetadata(): Metadata {
   const { metadata } = loadSite()
   return {
-    title: metadata.title,
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: metadata.title,
+      template: '%s | Manu & Dogs',
+    },
     description: metadata.description,
+    alternates: { canonical: '/' },
+    openGraph: {
+      type: 'website',
+      locale: 'fr_CH',
+      url: '/',
+      siteName: 'Manu & Dogs',
+      title: metadata.title,
+      description: metadata.description,
+      images: [
+        {
+          url: '/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'Les chiens de Manu & Dogs barbotant dans la rivière pendant une promenade',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: metadata.title,
+      description: metadata.description,
+      images: ['/og-image.jpg'],
+    },
     icons: {
       icon: [
         { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
@@ -64,6 +94,8 @@ export default async function RootLayout({
 
         <Main>{children}</Main>
 
+        <StructuredData />
+
         <FooterWithNewsletterFormCategoriesAndSocialIcons
           id="footer"
           cta={
@@ -106,7 +138,11 @@ export default async function RootLayout({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {social.icon === 'whatsapp' ? <WhatsAppIcon className="size-5" /> : <InstagramIcon className="size-5" />}
+                  {social.icon === 'whatsapp' ? (
+                    <WhatsAppIcon className="size-5" />
+                  ) : (
+                    <InstagramIcon className="size-5" />
+                  )}
                 </SocialLink>
               ))}
             </>
