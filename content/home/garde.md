@@ -35,4 +35,4 @@ Pas de chenil impersonnel. Votre animal a libre accès aux pièces de vie, dort 
 profite de sorties régulières et sécurisées pour se dégourdir les pattes entre deux moments de repos.
 
 Pour préserver un cadre apaisé, je n'accueille qu'un petit nombre de pensionnaires à la
-fois. Une visite d'adaptation préalable est organisée afin valider son confort.
+fois. Une visite d'adaptation préalable est organisée afin de valider son confort.
