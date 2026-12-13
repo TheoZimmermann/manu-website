@@ -12,10 +12,10 @@ intro: >-
   Un prix clair pour chaque prestation, sans surprise ni frais cachés.
 
 plans:
-  - title: Balades
+  - title: Balade
     price: 35.-
     description: >-
-      Promenades collectives en petits groupes et balades sur-mesures,
+      Promenade collective en petits groupes et balade sur-mesure,
       en pleine nature.
     ctaLabel: Demander une balade
     ctaWaPrefill: >-
