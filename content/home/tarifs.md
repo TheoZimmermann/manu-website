@@ -15,7 +15,7 @@ plans:
   - title: Balades
     price: 35.-
     description: >-
-      Promenades collectives en petits groupes et balades individuelles,
+      Promenades collectives en petits groupes et balades sur-mesures,
       en pleine nature.
     ctaLabel: Demander une balade
     ctaWaPrefill: >-
