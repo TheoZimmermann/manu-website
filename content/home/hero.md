@@ -3,7 +3,7 @@
 # Section d'accueil (haut de page)
 # ============================================================
 
-eyebrow: Garde familiale & promenades en nature
+eyebrow: Gardes familiales & promenades en nature
 
 # Grand titre — « highlight » est affiché en couleur accentuée
 title: Le plus beau moment de la journée de votre chien, c’est
