@@ -41,8 +41,8 @@ services:
       - Environnement minutieusement choisi pour favoriser la détente et une expérience positive
       - Copains sélectionnés avec soin pour être compatibles aux besoins de votre chien
       - Compte-rendu sur le déroulement de la balade après le retour chez vous
-    ctaLabel: Demander une balade solo
-    waPrefill: Bonjour Manu, je souhaiterais échanger sur les balades individuelles.
+    ctaLabel: Demander une balade sur-mesure
+    waPrefill: Bonjour Manu, je souhaiterais échanger sur les balades sur-mesures.
     photo:
       src: /img/photos/bloown_autumn.webp
       alt: Balade sereine en forêt automnale
