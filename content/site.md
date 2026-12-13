@@ -58,7 +58,7 @@ footer:
     - title: Prestations
       links:
         - { href: '#promenades', label: Promenades collectives }
-        - { href: '#promenades', label: Balades individuelles }
+        - { href: '#promenades', label: Balades sur-mesures }
         - { href: '#garde', label: Garde familiale de jour }
         - { href: '#garde', label: Pension vacances & week-ends }
         - { href: '#tarifs', label: Tarifs }
