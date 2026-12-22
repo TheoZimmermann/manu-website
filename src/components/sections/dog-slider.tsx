@@ -6,10 +6,22 @@ import { useRef, useState } from 'react'
 import type { Dog } from '@/lib/content'
 
 /**
- * Carrousel de la meute : pas d'overlay au survol (inaccessible sur mobile).
- * En faisant défiler les cartes, une fiche fixe sous le carrousel affiche le
- * nom et la personnalité du chien visible — les cartes restent épurées.
+ * Carrousel de la meute, deux comportements selon la taille d'écran :
+ * - desktop (lg+) : overlay au survol de la carte, comme à l'origine
+ * - mobile/tablette : pas d'overlay (inaccessible au doigt) — en faisant
+ *   défiler les cartes, une fiche fixe sous le carrousel affiche le nom et
+ *   la personnalité du chien visible.
  */
+const GENDER_BADGE: Record<Dog['gender'], string> = {
+  mâle: 'bg-sky-100 text-sky-700',
+  femelle: 'bg-rose-100 text-rose-700',
+}
+
+const GENDER_SYMBOL: Record<Dog['gender'], string> = {
+  mâle: '♂',
+  femelle: '♀',
+}
+
 export function DogSlider({ dogs, className = '' }: { dogs: Dog[]; className?: string }) {
   const trackRef = useRef<HTMLUListElement>(null)
   const [canLeft, setCanLeft] = useState(false)
@@ -63,7 +75,7 @@ export function DogSlider({ dogs, className = '' }: { dogs: Dog[]; className?: s
               className="group relative flex-none [scroll-snap-align:start] list-none"
               style={{ width: 'clamp(260px, 30vw, 420px)' }}
             >
-              {/* Photo */}
+              {/* Photo + overlay au survol (desktop uniquement) */}
               <div className="relative aspect-4/5 overflow-hidden rounded-2xl outline-1 -outline-offset-1 outline-black/5">
                 <Image
                   src={dog.photo.src}
@@ -72,6 +84,21 @@ export function DogSlider({ dogs, className = '' }: { dogs: Dog[]; className?: s
                   sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 30vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+
+                <div className="absolute inset-0 hidden translate-y-full flex-col justify-end bg-linear-to-t from-primary-900/95 via-primary-800/90 to-primary-700/60 p-5 text-white transition-transform duration-300 ease-out lg:flex lg:group-hover:translate-y-0">
+                  <div className="mb-1.5 flex items-baseline gap-2">
+                    <p className="font-accent text-2xl leading-tight">{dog.name}</p>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] leading-4 font-semibold ${GENDER_BADGE[dog.gender]}`}
+                    >
+                      {GENDER_SYMBOL[dog.gender]} {dog.gender}
+                    </span>
+                  </div>
+                  <p className="mb-2 text-xs font-semibold text-secondary-300">
+                    {dog.breed} · {dog.age}
+                  </p>
+                  <p className="text-sm/6 text-primary-100">{dog.personality}</p>
+                </div>
               </div>
             </li>
           ))}
@@ -102,9 +129,9 @@ export function DogSlider({ dogs, className = '' }: { dogs: Dog[]; className?: s
         </div>
       </div>
 
-      {/* Fiche du chien affiché — synchronisée avec le défilement */}
+      {/* Fiche du chien affiché — synchronisée avec le défilement (mobile/tablette) */}
       {active && (
-        <div className="px-6 md:px-[max(1.5rem,calc((100%-48rem)/2+1.5rem))] lg:px-[max(2.5rem,calc((100%-80rem)/2+2.5rem))]">
+        <div className="px-6 md:px-[max(1.5rem,calc((100%-48rem)/2+1.5rem))] lg:hidden">
           <div className="flex min-h-32 flex-col gap-1 rounded-3xl bg-surface-50 p-5 sm:min-h-28 sm:p-6">
             <p className="font-accent text-lg leading-tight text-primary-800">
               {active.name}{' '}

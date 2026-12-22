@@ -458,8 +458,11 @@ function ReguliersSection({ reguliers }: { reguliers: ReguliersContent }) {
             className="max-w-[56ch] text-base/7 text-pretty text-surface-600 sm:max-w-[64ch] lg:max-w-[74ch] [&>p]:m-0"
             dangerouslySetInnerHTML={{ __html: reguliers.bodyHtml }}
           />
-          <p className="text-sm/6 text-surface-500">
+          <p className="text-sm/6 text-surface-500 lg:hidden">
             Faites défiler la meute : la fiche du compagnon affiché suit le carrousel.
+          </p>
+          <p className="hidden text-sm/6 text-surface-500 lg:block">
+            Passez sur une carte pour en savoir plus sur leur personnalité.
           </p>
         </div>
       </Container>
