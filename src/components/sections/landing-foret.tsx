@@ -7,12 +7,14 @@ import { ArrowNarrowRightIcon } from '@/components/icons/arrow-narrow-right-icon
 import { CheckmarkIcon } from '@/components/icons/checkmark-icon'
 import { MailIcon } from '@/components/icons/mail-icon'
 import { MoonIcon } from '@/components/icons/moon-icon'
+import { PawIcon } from '@/components/icons/paw-icon'
 import { InstagramIcon } from '@/components/icons/social/instagram-icon'
 import { WhatsAppIcon } from '@/components/icons/social/whatsapp-icon'
 import { SunIcon } from '@/components/icons/sun-icon'
 import { DogSlider } from '@/components/sections/dog-slider'
 import {
   loadAbout,
+  loadBloown,
   loadContact,
   loadGarde,
   loadHero,
@@ -20,27 +22,20 @@ import {
   loadReguliers,
   loadSite,
   loadTarifs,
+  loadZone,
   type AboutContent,
+  type BloownContent,
   type ContactContent,
   type GardeContent,
   type HeroContent,
   type PromenadesContent,
   type ReguliersContent,
   type TarifsContent,
+  type ZoneContent,
 } from '@/lib/content'
 
 const BLOB_PATH_D =
   'M50.7363 15.6518C-26.0417 49.1778 -10.4837 143.427 62.5693 184.441C139.016 227.361 193.552 195.674 224.542 113.663C262.69 12.7048 141.488 -23.9762 50.7363 15.6518Z'
-
-function PromenadesHeading({ promenades }: { promenades: PromenadesContent }) {
-  return (
-    <div className="flex flex-col gap-4">
-      <p className="font-accent-bold text-lg/7 text-secondary-500">{promenades.eyebrow}</p>
-      <h2 className="max-w-[24ch] font-accent text-3xl text-balance sm:text-4xl">{promenades.heading}</h2>
-      <p className="max-w-[56ch] text-base/7 text-pretty text-primary-100">{promenades.intro}</p>
-    </div>
-  )
-}
 
 function WalkPoints({
   points,
@@ -75,9 +70,12 @@ function HeroSection({ hero }: { hero: HeroContent }) {
         <div className="flex flex-col items-start gap-6 lg:col-span-6">
           <p className="font-accent-bold text-lg/7 text-secondary-600">{hero.eyebrow}</p>
 
-          <h1 className="max-w-[18ch] font-accent text-4xl text-balance text-primary-800 sm:text-6xl">
-            {hero.title} <span className="text-secondary-500">{hero.highlight}</span>.
-          </h1>
+          <h1 className="max-w-[30ch] font-accent text-xl text-balance text-primary-800 sm:text-2xl">{hero.h1}</h1>
+
+          {/* Slogan visuel — même mise en forme que l'ancien H1 */}
+          <p className="max-w-[18ch] font-accent text-4xl text-balance text-primary-800 sm:text-6xl">
+            {hero.title} <span className="text-secondary-500">{hero.highlight}</span>
+          </p>
 
           <p className="max-w-[48ch] text-lg/8 text-pretty text-surface-700">{hero.intro}</p>
 
@@ -103,9 +101,11 @@ function HeroSection({ hero }: { hero: HeroContent }) {
             <Image
               src={hero.photo.src}
               alt={hero.photo.alt}
-              width={1000}
-              height={1333}
+              width={896}
+              height={1120}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               preload
+              fetchPriority="high"
               className="size-full object-cover"
             />
           </div>
@@ -184,13 +184,85 @@ function AboutSection({ about }: { about: AboutContent }) {
   )
 }
 
+// — Section « Bloown », l'assistante de Manu —
+
+function BloownSection({ bloown }: { bloown: BloownContent }) {
+  return (
+    <section id="bloown" className="overflow-clip bg-white py-16 sm:py-24">
+      <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="relative lg:col-span-5">
+          <Blob className="absolute -top-8 -left-10 size-48 rotate-12 text-secondary-200/60" />
+          <div className="relative mx-auto w-full max-w-sm -rotate-2 rounded-3xl bg-white shadow-xl ring-1 ring-black/5">
+            <div className="flex items-center justify-between gap-3 rounded-t-3xl bg-primary-600 px-5 py-3 text-white">
+              <p className="font-accent text-sm">{bloown.card.header}</p>
+              <p className="text-[10px] font-semibold tracking-wide text-secondary-300">{bloown.card.stamp}</p>
+            </div>
+            <div className="flex items-center gap-4 p-5">
+              <div className="size-24 shrink-0 overflow-hidden rounded-2xl bg-secondary-100">
+                <Image
+                  src={bloown.photo.src}
+                  alt={bloown.photo.alt}
+                  width={768}
+                  height={512}
+                  className="size-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <p className="font-accent text-2xl text-primary-800">Bloown</p>
+                <p className="text-sm font-semibold text-secondary-600">{bloown.card.role}</p>
+                <p className="text-sm/6 text-surface-600">{bloown.card.mission}</p>
+              </div>
+            </div>
+            <dl className="grid grid-cols-2 gap-3 border-t border-surface-100 px-5 py-4 text-sm/6">
+              {bloown.card.fields.map((field) => (
+                <div key={field.label}>
+                  <dt className="text-xs font-semibold text-surface-500">{field.label}</dt>
+                  <dd className="text-surface-800">{field.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <p className="absolute right-2 -bottom-5 rotate-3 rounded-full bg-secondary-500 px-4 py-1.5 font-accent text-sm text-surface-950 shadow-lg">
+            {bloown.card.seal}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          <div className="flex flex-col gap-4">
+            <p className="font-accent-bold text-lg/7 text-secondary-500">{bloown.eyebrow}</p>
+            <h2 className="max-w-[24ch] font-accent text-3xl text-balance text-primary-800 sm:text-4xl">
+              {bloown.heading}
+            </h2>
+            <p className="max-w-[56ch] text-base/7 text-pretty text-surface-700">{bloown.intro}</p>
+          </div>
+          <WalkPoints points={bloown.roles} checkClassName="text-secondary-400" className="text-surface-700" />
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+// — En-tête « Promenades » — intro courte + horaires en pastilles (le H2
+// porte les mots-clés SEO) —
+
 function PromenadesSection({ promenades }: { promenades: PromenadesContent }) {
   const [collective, solo] = promenades.services
   return (
     <section id="promenades" className="relative overflow-clip bg-primary-600 py-16 text-white sm:py-24">
       <Blob className="absolute -bottom-72 -left-48 size-[56rem] -rotate-6 text-white/5" />
       <Container className="relative flex flex-col gap-12 sm:gap-16">
-        <PromenadesHeading promenades={promenades} />
+        <div className="flex flex-col gap-4">
+          <p className="font-accent-bold text-lg/7 text-secondary-500">{promenades.eyebrow}</p>
+          <h2 className="max-w-[24ch] font-accent text-3xl text-balance sm:text-4xl">{promenades.heading}</h2>
+          <p className="max-w-[56ch] text-base/7 text-pretty text-primary-100">{promenades.intro}</p>
+          <ul role="list" className="flex flex-wrap gap-2">
+            {promenades.hoursChips.map((fact) => (
+              <li key={fact} className="rounded-full bg-white/10 px-4 py-1.5 text-sm/6 text-white">
+                {fact}
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="flex flex-col gap-16 sm:gap-24">
           <div className="grid items-center gap-10 lg:grid-cols-12">
@@ -224,6 +296,7 @@ function PromenadesSection({ promenades }: { promenades: PromenadesContent }) {
             </div>
             <div className="flex flex-col gap-5 lg:col-span-6">
               <h3 className="font-accent text-3xl text-balance sm:text-4xl">{collective.title}</h3>
+              <p className="font-accent text-xl text-secondary-300">{collective.price}</p>
               <p className="max-w-[46ch] text-base/7 text-pretty text-primary-100">{collective.description}</p>
               <WalkPoints points={collective.points} checkClassName="text-secondary-400" className="text-primary-100" />
               <ButtonLink
@@ -240,6 +313,7 @@ function PromenadesSection({ promenades }: { promenades: PromenadesContent }) {
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="flex flex-col gap-5 lg:col-span-6">
               <h3 className="font-accent text-3xl text-balance sm:text-4xl">{solo.title}</h3>
+              <p className="font-accent text-xl text-secondary-300">{solo.price}</p>
               <p className="max-w-[46ch] text-base/7 text-pretty text-primary-100">{solo.description}</p>
               <WalkPoints points={solo.points} checkClassName="text-secondary-400" className="text-primary-100" />
               <ButtonLink
@@ -303,34 +377,43 @@ function GardeSection({ garde }: { garde: GardeContent }) {
             dangerouslySetInnerHTML={{ __html: garde.bodyHtml }}
           />
 
+          <p className="max-w-[56ch] text-sm/6 text-surface-600">{garde.hours}</p>
+
           <dl className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             {garde.cards.map((card) => (
               <div
                 key={card.title}
                 className={`relative flex flex-col gap-3 overflow-hidden rounded-2xl p-6 ${
-                  card.icon === 'sun' ? 'bg-primary-100' : 'bg-secondary-100'
+                  card.icon === 'sun' ? 'bg-secondary-100' : 'bg-primary-100'
                 }`}
               >
                 <Blob
                   aria-hidden="true"
                   className={`absolute -top-9 -right-7 size-28 ${
-                    card.icon === 'sun' ? 'rotate-12 text-primary-200' : '-rotate-12 text-secondary-200'
+                    card.icon === 'sun' ? 'rotate-12 text-secondary-200' : '-rotate-12 text-primary-200'
                   }`}
                 />
                 <div
                   className={`relative flex size-11 items-center justify-center rounded-lg text-white ${
-                    card.icon === 'sun' ? 'bg-primary-600' : 'bg-secondary-500 text-surface-950'
+                    card.icon === 'sun' ? 'bg-secondary-500 text-surface-950' : 'bg-primary-600'
                   }`}
                 >
                   {card.icon === 'sun' ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
                 </div>
                 <dt
                   className={`relative font-accent text-xl ${
-                    card.icon === 'sun' ? 'text-primary-800' : 'text-secondary-700'
+                    card.icon === 'sun' ? 'text-secondary-700' : 'text-primary-800'
                   }`}
                 >
                   {card.title}
                 </dt>
+                <dd
+                  className={`relative font-accent text-lg ${
+                    card.icon === 'sun' ? 'text-secondary-700' : 'text-primary-800'
+                  }`}
+                >
+                  {card.price}
+                </dd>
                 <dd className="relative text-base/7 text-pretty text-surface-700">{card.text}</dd>
               </div>
             ))}
@@ -358,6 +441,10 @@ function GardeSection({ garde }: { garde: GardeContent }) {
   )
 }
 
+// — Section « Les Réguliers » : 4 modes d'accès à la personnalité des chiens,
+// La personnalité des chiens se lit dans la fiche sous le carrousel,
+// synchronisée avec le défilement (accessible sans survol sur mobile).
+
 function ReguliersSection({ reguliers }: { reguliers: ReguliersContent }) {
   return (
     <section id="reguliers" className="bg-white py-16 sm:py-24">
@@ -371,6 +458,12 @@ function ReguliersSection({ reguliers }: { reguliers: ReguliersContent }) {
             className="max-w-[56ch] text-base/7 text-pretty text-surface-600 sm:max-w-[64ch] lg:max-w-[74ch] [&>p]:m-0"
             dangerouslySetInnerHTML={{ __html: reguliers.bodyHtml }}
           />
+          <p className="text-sm/6 text-surface-500 lg:hidden">
+            Faites défiler la meute : la fiche du compagnon affiché suit le carrousel.
+          </p>
+          <p className="hidden text-sm/6 text-surface-500 lg:block">
+            Passez sur une carte pour en savoir plus sur leur personnalité.
+          </p>
         </div>
       </Container>
       {/* Full-bleed carousel — escapes the container to the screen edges */}
@@ -392,42 +485,27 @@ function TarifsSection({ tarifs }: { tarifs: TarifsContent }) {
         </div>
 
         <ul role="list" className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-          {tarifs.plans.map((plan, index) => (
+          {tarifs.plans.map((plan) => (
             <li
               key={plan.title}
-              className={`relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl p-6 ${
-                index % 2 === 0 ? 'bg-primary-100' : 'bg-secondary-100'
-              }`}
+              className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-primary-100 p-6"
             >
-              <Blob
-                aria-hidden="true"
-                className={`absolute -top-9 -right-7 size-28 ${
-                  index % 2 === 0 ? 'rotate-12 text-primary-200' : '-rotate-12 text-secondary-200'
-                }`}
-              />
+              <Blob aria-hidden="true" className="absolute -top-9 -right-7 size-28 rotate-12 text-primary-200" />
+              <div className="relative flex size-11 items-center justify-center rounded-lg bg-primary-600 text-white">
+                {plan.icon === 'sun' ? (
+                  <SunIcon className="size-5" />
+                ) : plan.icon === 'moon' ? (
+                  <MoonIcon className="size-5" />
+                ) : (
+                  <PawIcon className="size-5" />
+                )}
+              </div>
               <div className="relative flex flex-col gap-3">
-                <h3
-                  className={`font-accent text-xl ${
-                    index % 2 === 0 ? 'text-primary-800' : 'text-secondary-700'
-                  }`}
-                >
-                  {plan.title}
-                </h3>
-                <p
-                  className={`font-accent text-4xl tabular-nums ${
-                    index % 2 === 0 ? 'text-primary-800' : 'text-secondary-700'
-                  }`}
-                >
-                  {plan.price}
-                </p>
+                <h3 className="font-accent text-xl text-primary-800">{plan.title}</h3>
+                <p className="font-accent text-4xl text-primary-800 tabular-nums">{plan.price}</p>
                 <p className="text-base/7 text-pretty text-surface-700">{plan.description}</p>
               </div>
-              <ButtonLink
-                href={plan.ctaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative self-start"
-              >
+              <ButtonLink href={plan.ctaHref} target="_blank" rel="noopener noreferrer" className="relative self-start">
                 {plan.ctaLabel}
               </ButtonLink>
             </li>
@@ -435,6 +513,52 @@ function TarifsSection({ tarifs }: { tarifs: TarifsContent }) {
         </ul>
 
         <p className="text-base/6 text-surface-600 sm:text-sm/6">{tarifs.note}</p>
+      </Container>
+    </section>
+  )
+}
+
+function ZoneSection({ zone }: { zone: ZoneContent }) {
+  return (
+    <section id="zone" className="bg-white py-16 sm:py-24">
+      <Container className="flex flex-col gap-10 sm:gap-14">
+        <div className="flex flex-col gap-4">
+          <p className="font-accent-bold text-lg/7 text-secondary-500">{zone.eyebrow}</p>
+          <h2 className="max-w-[24ch] font-accent text-3xl text-balance text-primary-800 sm:text-4xl">
+            {zone.heading}
+          </h2>
+          <p className="max-w-[56ch] text-base/7 text-pretty text-surface-700">{zone.intro}</p>
+        </div>
+
+        <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
+          <div className="flex flex-col gap-4">
+            <h3 className="font-accent text-xl text-primary-800">Communes desservies</h3>
+            <ul role="list" className="flex flex-wrap gap-2">
+              {zone.communes.map((commune) => (
+                <li
+                  key={commune}
+                  className="rounded-full bg-primary-50 px-3 py-1 text-sm/6 text-primary-800 outline-1 -outline-offset-1 outline-primary-100"
+                >
+                  {commune}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h3 className="font-accent text-xl text-secondary-700">Lieux de promenade</h3>
+            <ul role="list" className="flex flex-wrap gap-2">
+              {zone.walkPlaces.map((place) => (
+                <li
+                  key={place}
+                  className="rounded-full bg-secondary-50 px-3 py-1 text-sm/6 text-secondary-700 outline-1 -outline-offset-1 outline-secondary-100"
+                >
+                  {place}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </Container>
     </section>
   )
@@ -496,6 +620,8 @@ export async function LandingForet() {
   const { whatsapp } = loadSite()
   const hero = loadHero(whatsapp.number)
   const about = loadAbout()
+  const zone = loadZone()
+  const bloown = loadBloown()
   const promenades = loadPromenades(whatsapp.number)
   const garde = loadGarde(whatsapp.number)
   const reguliers = loadReguliers()
@@ -508,6 +634,8 @@ export async function LandingForet() {
 
       <AboutSection about={about} />
 
+      <BloownSection bloown={bloown} />
+
       <PromenadesSection promenades={promenades} />
 
       <GardeSection garde={garde} />
@@ -515,6 +643,8 @@ export async function LandingForet() {
       <ReguliersSection reguliers={reguliers} />
 
       <TarifsSection tarifs={tarifs} />
+
+      <ZoneSection zone={zone} />
 
       <ContactSection contact={contact} />
     </>

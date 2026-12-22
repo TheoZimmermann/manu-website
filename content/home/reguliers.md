@@ -1,12 +1,12 @@
 ---
 # ============================================================
-# Section « Les Réguliers » — la troupe de chiens
+# Section « Les Réguliers » — la meute de chiens
 # L'introduction se écrit en markdown après le --- final.
 # ============================================================
 
-eyebrow: Les habitués de la troupe
+eyebrow: Les habitués de la meute
 
-heading: Les Réguliers qui partagent nos journées.
+heading: Les Réguliers qui partagent nos journées
 
 # La liste des chiens, affichée dans l'ordre du carrousel.
 # genre : mâle ou femelle
@@ -38,7 +38,7 @@ dogs:
     gender: mâle
     age: 12 ans
     personality: >-
-      Sky a tout vu et tout vécu. Doyen de la troupe, il maîtrise toutes les langues canines qui existent et communique efficacement avec ses copains pour obtenir ce qu'il désire réellement en promenade : la paix.
+      Sky a tout vu et tout vécu. Doyen de la meute, il maîtrise toutes les langues canines qui existent et communique efficacement avec ses copains pour obtenir ce qu'il désire réellement en promenade : la paix.
     photo:
       src: /img/dogs/sky.webp
       alt: Sky le Shih Tzu mâle
@@ -58,7 +58,7 @@ dogs:
     gender: femelle
     age: 10 mois
     personality: >-
-      Athéna est aussi douce que mignonne. Elle se faufile partout, à une vitesse impressionante et
+      Athéna est aussi douce que mignonne. Elle se faufile partout, à une vitesse impressionnante et
       a appris à attendrir ses copains. A la maison, elle se fait très discrète, à part lorsqu'elle dort et fait retentir son ronflement difficilement associable à son physique...
     photo:
       src: /img/dogs/athena.webp
@@ -139,5 +139,5 @@ dogs:
 ---
 
 Quelques-uns des merveilleux compagnons que Manu accompagne chaque semaine, sous l'œil attentif de
-Bloown — sa propre chienne assistante, qui veille à ce que la meute reste sage,
-sociable et adorable. Passez sur une carte pour en savoir plus sur leur personnalité.
+Bloown, sa propre chienne assistante, qui veille à ce que la meute reste sage,
+sociable et adorable.

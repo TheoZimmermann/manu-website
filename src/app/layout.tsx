@@ -13,9 +13,21 @@ import { SiteHeader } from '@/components/sections/site-header'
 import { StructuredData } from '@/components/seo/structured-data'
 import { loadSite, waUrl } from '@/lib/content'
 import type { Metadata } from 'next'
+import localFont from 'next/font/local'
 import './globals.css'
 
-const SITE_URL = 'https://manu-and-dogs.ch'
+// Inter — auto-hébergée via next/font/local : les fichiers woff2 sont commis
+// (build hermétique, aucune dépendance réseau au moment du build).
+const inter = localFont({
+  src: [
+    { path: '../fonts/inter-latin.woff2', weight: '100 900', style: 'normal' },
+    { path: '../fonts/inter-latin-ext.woff2', weight: '100 900', style: 'normal' },
+  ],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
+const SITE_URL = 'https://manu-and-dogs.ch/'
 
 export function generateMetadata(): Metadata {
   const { metadata } = loadSite()
@@ -26,11 +38,11 @@ export function generateMetadata(): Metadata {
       template: '%s | Manu & Dogs',
     },
     description: metadata.description,
-    alternates: { canonical: '/' },
+    alternates: { canonical: SITE_URL },
     openGraph: {
       type: 'website',
       locale: 'fr_CH',
-      url: '/',
+      url: SITE_URL,
       siteName: 'Manu & Dogs',
       title: metadata.title,
       description: metadata.description,
@@ -69,15 +81,11 @@ export default async function RootLayout({
   const site = loadSite()
 
   return (
-    <html lang="fr" className="scroll-smooth">
+    <html lang="fr-CH" className={`${inter.variable} scroll-smooth`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap"
-          rel="stylesheet"
-        />
-        {/* Brother 1816 / Brother 1816 Printed — the logo lettering, via Adobe Fonts */}
+        {/* Brother 1816 / Brother 1816 Printed — the logo lettering, via Adobe Fonts.
+            À migrer vers next/font/local (licence Adobe le permet) dès que les
+            fichiers woff2 exportés depuis Adobe Fonts sont ajoutés au dépôt. */}
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
         <link rel="preconnect" href="https://p.typekit.net" crossOrigin="" />
         <link rel="stylesheet" href="https://use.typekit.net/dbd8unx.css" />

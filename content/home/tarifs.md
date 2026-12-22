@@ -6,13 +6,14 @@
 
 eyebrow: Tarifs
 
-heading: Des tarifs simples et transparents.
+heading: Des tarifs simples et transparents
 
 intro: >-
   Un prix clair pour chaque prestation, sans surprise ni frais cachés.
 
 plans:
   - title: Balade
+    icon: paw
     price: 35.-
     description: >-
       Promenade collective en petits groupes et balade sur-mesure,
@@ -23,6 +24,7 @@ plans:
       mon chien.
 
   - title: Garde de jour
+    icon: sun
     price: 50.-
     description: >-
       Présence en journée pendant vos heures de travail, avec promenades
@@ -32,6 +34,7 @@ plans:
       Bonjour Manu, je recherche une garde de jour pour mon chien.
 
   - title: Garde 24 h
+    icon: moon
     price: 70.-
     description: >-
       Pension vacances jour et nuit, avec les routines de votre chien

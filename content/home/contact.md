@@ -5,7 +5,7 @@
 
 eyebrow: Prendre contact
 
-heading: Échangeons autour de votre compagnon.
+heading: Échangeons autour de votre compagnon
 
 intro: >-
   Une première rencontre est toujours offerte et sans engagement pour faire

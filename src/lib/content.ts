@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { marked } from 'marked'
 import matter from 'gray-matter'
+import { marked } from 'marked'
 
 /**
  * Contenu éditable dans les fichiers markdown de `content/`.
@@ -37,6 +37,7 @@ export type SiteContent = {
 
 export type HeroContent = {
   eyebrow: string
+  h1: string
   title: string
   highlight: string
   intro: string
@@ -58,6 +59,7 @@ export type AboutContent = {
 
 export type ServiceContent = {
   title: string
+  price: string
   description: string
   points: string[]
   ctaLabel: string
@@ -70,6 +72,7 @@ export type PromenadesContent = {
   eyebrow: string
   heading: string
   intro: string
+  hoursChips: string[]
   services: ServiceContent[]
 }
 
@@ -77,14 +80,40 @@ export type GardeContent = {
   eyebrow: string
   heading: string
   photo: Photo
-  cards: { icon: 'sun' | 'moon'; title: string; text: string }[]
+  hours: string
+  cards: { icon: 'sun' | 'moon'; title: string; price: string; text: string }[]
   ctaLabel: string
   ctaHref: string
   bodyHtml: string
 }
 
+export type ZoneContent = {
+  eyebrow: string
+  heading: string
+  intro: string
+  communes: string[]
+  walkPlaces: string[]
+  bodyHtml: string
+}
+
+export type FaqItem = { question: string; answer: string }
+
+export type FaqPageContent = {
+  eyebrow: string
+  heading: string
+  intro: string
+  items: FaqItem[]
+}
+
+export type MentionsLegalesContent = {
+  eyebrow: string
+  heading: string
+  sections: { title: string; body: string }[]
+}
+
 export type TarifPlan = {
   title: string
+  icon: 'paw' | 'sun' | 'moon'
   price: string
   description: string
   ctaLabel: string
@@ -200,6 +229,7 @@ export function loadHero(number: string): HeroContent {
   const ctaPrimary = data.ctaPrimary as { label: string; waPrefill: string }
   return {
     eyebrow: data.eyebrow as string,
+    h1: data.h1 as string,
     title: data.title as string,
     highlight: data.highlight as string,
     intro: data.intro as string,
@@ -231,7 +261,120 @@ export function loadPromenades(number: string): PromenadesContent {
     eyebrow: data.eyebrow as string,
     heading: data.heading as string,
     intro: data.intro as string,
+    hoursChips: data.hoursChips as string[],
     services,
+  }
+}
+
+/** Section « Zone desservie » — communes de ramassage et lieux de promenade */
+export function loadZone(): ZoneContent {
+  const { data } = readSection('home/zone.md')
+  return {
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    intro: data.intro as string,
+    communes: data.communes as string[],
+    walkPlaces: data.walkPlaces as string[],
+    bodyHtml: '',
+  }
+}
+
+/** Section « Bloown » — l'assistante de Manu */
+export type BloownContent = {
+  eyebrow: string
+  heading: string
+  intro: string
+  roles: string[]
+  photo: Photo
+  card: {
+    header: string
+    stamp: string
+    role: string
+    mission: string
+    fields: { label: string; value: string }[]
+    seal: string
+  }
+}
+
+export function loadBloown(): BloownContent {
+  const { data } = readSection('home/bloown.md')
+  return {
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    intro: data.intro as string,
+    roles: data.roles as string[],
+    photo: data.photo as Photo,
+    card: data.card as BloownContent['card'],
+  }
+}
+
+/** Section « FAQ » de la page d'accueil */
+export function loadFaq(): FaqPageContent {
+  const { data } = readSection('home/faq.md')
+  return {
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    intro: '',
+    items: data.items as FaqItem[],
+  }
+}
+
+/** Page « FAQ » — questions de la page d'accueil + questions supplémentaires */
+export function loadFaqPage(): FaqPageContent {
+  const { items } = loadFaq()
+  const { data } = readSection('faq-page.md')
+  return {
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    intro: data.intro as string,
+    items: [...items, ...(data.extraItems as FaqItem[])],
+  }
+}
+
+/** Page « Mentions légales » */
+export function loadMentionsLegales(): MentionsLegalesContent {
+  const { data } = readSection('mentions-legales.md')
+  return {
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    sections: data.sections as MentionsLegalesContent['sections'],
+  }
+}
+
+/** Page « Conditions générales de service (CGS) » */
+export function loadCgs(): { eyebrow: string; heading: string; intro: string; bodyHtml: string } {
+  const { data, body } = readSection('cgs.md')
+  return {
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    intro: data.intro as string,
+    bodyHtml: markdownToHtml(body),
+  }
+}
+
+/** Pages zones — une page par zone de promenade (content/zones/*.md) */
+const ZONE_SLUGS = ['crissier', 'renens', 'lausanne-ouest'] as const
+
+export function getZoneSlugs(): string[] {
+  return [...ZONE_SLUGS]
+}
+
+export function loadZonePage(
+  slug: string,
+): (ZoneContent & { slug: string; title: string; description: string; h1: string }) | null {
+  if (!ZONE_SLUGS.includes(slug as (typeof ZONE_SLUGS)[number])) return null
+  const { data } = readSection(`zones/${slug}.md`)
+  return {
+    slug,
+    title: data.title as string,
+    description: data.description as string,
+    h1: data.h1 as string,
+    eyebrow: data.eyebrow as string,
+    heading: data.heading as string,
+    intro: data.intro as string,
+    communes: data.communes as string[],
+    walkPlaces: data.walkPlaces as string[],
+    bodyHtml: markdownToHtml(data.body as string),
   }
 }
 
@@ -241,6 +384,7 @@ export function loadGarde(number: string): GardeContent {
     eyebrow: data.eyebrow as string,
     heading: data.heading as string,
     photo: data.photo as Photo,
+    hours: data.hours as string,
     cards: data.cards as GardeContent['cards'],
     ctaLabel: data.ctaLabel as string,
     ctaHref: waUrl(number, data.ctaWaPrefill as string),

@@ -7,7 +7,7 @@
 
 eyebrow: À propos de Manu
 
-heading: Une approche sereine, fondée sur la confiance et l’écoute.
+heading: Une approche sereine, fondée sur la confiance et l’écoute
 
 photo:
   src: /img/photos/manu_chilling_with_dogs.webp
@@ -26,6 +26,9 @@ stats:
       transparence, avec un compte-rendu régulier par photos/vidéos.
 
 ---
+
+Manu & Dogs est un service de promenade et de pension familiale pour chiens basé à Crissier (VD),
+qui dessert Lausanne, l'Ouest lausannois et le district de Morges.
 
 Chaque chien possède son tempérament, sa sensibilité et ses habitudes. Je prends le temps de comprendre
 son langage pour lui garantir des journées détendues et équilibrées.

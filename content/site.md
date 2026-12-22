@@ -7,11 +7,10 @@
 
 # Métadonnées pour Google et les réseaux sociaux
 metadata:
-  title: Manu & Dogs — Promenades et Garde Familiale de Chiens
+  title: Garde et promenade de chiens, Crissier Lausanne | Manu & Dogs
   description: >-
-    Service bienveillant et attentif de promenades en pleine nature et garde
-    familiale à domicile pour vos chiens. Petits groupes, suivi personnalisé
-    et confiance.
+    Promenades en forêt en petits groupes (4 à 5 chiens) et pension familiale
+    sans box à Crissier, près de Lausanne. Première rencontre offerte.
 
 # Numéro WhatsApp — utilisé partout sur le site ({number} dans les textes)
 whatsapp:
@@ -25,27 +24,27 @@ instagram:
 # Liens du menu de navigation (dans l'ordre d'affichage)
 nav:
   - id: a-propos
-    href: '#a-propos'
+    href: '/#a-propos'
     label: À propos
   - id: promenades
-    href: '#promenades'
+    href: '/#promenades'
     label: Promenades
   - id: garde
-    href: '#garde'
+    href: '/#garde'
     label: Garde
   - id: reguliers
-    href: '#reguliers'
+    href: '/#reguliers'
     label: Les Réguliers
   - id: tarifs
-    href: '#tarifs'
+    href: '/#tarifs'
     label: Tarifs
   - id: contact
-    href: '#contact'
+    href: '/#contact'
     label: Contact
 
 footer:
   # Bloc d'appel à l'action en pied de page
-  ctaHeading: Offrez à votre chien l’attention qu’il mérite.
+  ctaHeading: Offrez à votre chien l’attention qu’il mérite
   ctaText: >-
     Des balades régulières en pleine nature et une garde chaleureuse à la
     maison. Premier échange offert pour faire connaissance avec vous et votre
@@ -57,16 +56,25 @@ footer:
   categories:
     - title: Prestations
       links:
-        - { href: '#promenades', label: Promenades collectives }
-        - { href: '#promenades', label: Balades sur-mesures }
-        - { href: '#garde', label: Garde familiale de jour }
-        - { href: '#garde', label: Pension vacances & week-ends }
-        - { href: '#tarifs', label: Tarifs }
-    - title: La Troupe
+        - { href: '/#promenades', label: Promenades collectives }
+        - { href: '/#promenades', label: Balades sur-mesures }
+        - { href: '/#garde', label: Garde familiale de jour }
+        - { href: '/#garde', label: Pension vacances & week-ends }
+        - { href: '/#tarifs', label: Tarifs }
+    - title: Zones desservies
       links:
-        - { href: '#reguliers', label: Les Réguliers }
-        - { href: '#a-propos', label: À propos de Manu }
-        - { href: '#a-propos', label: Philosophie & Sécurité }
+        - { href: '/promenade-chien/crissier/', label: Crissier }
+        - { href: '/promenade-chien/renens/', label: Renens }
+        - { href: '/promenade-chien/lausanne-ouest/', label: Lausanne-Ouest }
+        - { href: '/#zone', label: Zone desservie }
+    - title: La Meute
+      links:
+        - { href: '/#reguliers', label: Les Réguliers }
+        - { href: '/#a-propos', label: À propos de Manu }
+        - { href: '/#a-propos', label: Philosophie & Sécurité }
+        - { href: '/faq/', label: FAQ }
+        - { href: '/conditions-generales/', label: Conditions générales (CGS) }
+        - { href: '/mentions-legales/', label: Mentions légales }
 
   # Icônes disponibles : whatsapp, instagram
   socials:
