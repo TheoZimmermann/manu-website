@@ -13,12 +13,16 @@ import { SiteHeader } from '@/components/sections/site-header'
 import { StructuredData } from '@/components/seo/structured-data'
 import { loadSite, waUrl } from '@/lib/content'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
-// Inter — auto-hébergée au build par next/font (aucune requête vers Google).
-const inter = Inter({
-  subsets: ['latin'],
+// Inter — auto-hébergée via next/font/local : les fichiers woff2 sont commis
+// (build hermétique, aucune dépendance réseau au moment du build).
+const inter = localFont({
+  src: [
+    { path: '../fonts/inter-latin.woff2', weight: '100 900', style: 'normal' },
+    { path: '../fonts/inter-latin-ext.woff2', weight: '100 900', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-inter',
 })
