@@ -9,4 +9,7 @@
     "not_found_handling": "404-page",
     "html_handling": "force-trailing-slash",
   },
+  // Requis par `npx wrangler preview` (commande de deploy des branches CI) —
+  // le bloc peut rester vide : assets et réglages restent au niveau racine.
+  "previews": {},
 }
