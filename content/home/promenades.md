@@ -5,15 +5,22 @@
 
 eyebrow: Prestation promenades
 
-heading: Des balades adaptées au rythme de chaque chien.
+heading: Promenades de chiens en forêt autour de Lausanne
 
 intro: >-
-  Sentiers forestiers, espaces ouverts et stimulation olfactive naturelle.
-  Votre chien se dépense en toute sérénité avec des copains compatibles.
+  Sentiers forestiers, stimulation olfactive naturelle : votre chien se
+  dépense avec des copains compatibles.
+
+# Horaires de ramassage des balades, affichés en pastilles
+hoursChips:
+  - Tous les jours sauf dimanche
+  - Ramassage dès 8h
+  - Balade de l'après-midi dès 13h
 
 # Les deux prestations, affichées dans l'ordre
 services:
   - title: Promenade collective en forêt
+    price: CHF 35.-
     description: >-
       Idéale pour les chiens sociables qui apprécient la dynamique de groupe,
       les jeux et l'exploration partagée en pleine nature.
@@ -33,6 +40,7 @@ services:
       - 4 à 5 chiens max
 
   - title: Promenade sur-mesure
+    price: CHF 35.-
     description: >-
       Un accompagnement spécialement adapté aux chiots, aux chiens seniors ou
       présentant certaines anxiétés ayant besoin d'un rythme calme et personnalisé.

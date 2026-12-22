@@ -10,7 +10,7 @@
 
 @theme {
   --font-display: 'Bulky', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Primary: Forest Deep Green (#0F4927) */
   --color-primary-50: #F1F8F4;

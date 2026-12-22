@@ -6,21 +6,28 @@
 
 eyebrow: Prestation garde familiale
 
-heading: Une garde chaleureuse, comme à la maison.
+heading: Garde de jour et pension familiale pour chiens à Crissier
 
 photo:
   src: /img/photos/bloown_and_friends.webp
   alt: Chiens se détendant ensemble après la promenade
 
+# Horaires de dépôt / reprise pour la garde de jour
+hours: >-
+  Tous les jours sauf le dimanche : dépôt dès 8h le matin, reprise en fin
+  d'après-midi.
+
 # Icônes disponibles : sun, moon
 cards:
   - icon: sun
     title: Garde de jour
+    price: CHF 50.-
     text: >-
       Présence en semaine pendant vos journées de travail, avec promenades et
       siestes au calme.
   - icon: moon
     title: Pension vacances
+    price: CHF 70.- par 24 h
     text: >-
       Séjour jour et nuit pour vos week-ends et vacances. Routines et confort
       scrupuleusement respectés.

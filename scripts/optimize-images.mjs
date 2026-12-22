@@ -50,7 +50,7 @@ const ogText = Buffer.from(`
   <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
     <rect x="0" y="410" width="1200" height="220" fill="#0F4927" opacity="0.82"/>
     <text x="600" y="505" text-anchor="middle" font-family="Georgia, serif" font-size="58" font-weight="bold" fill="#ffffff">Manu &amp; Dogs</text>
-    <text x="600" y="565" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#D9E8DC">Promeneur de chiens — Lausanne &amp; Ouest lausannois</text>
+    <text x="600" y="565" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#D9E8DC">Promeneur de chiens, Lausanne &amp; Ouest lausannois</text>
   </svg>
 `)
 

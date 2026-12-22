@@ -120,7 +120,6 @@ export function BloownPeek() {
               alt=""
               width={768}
               height={512}
-              preload
               className="w-full drop-shadow-2xl"
             />
           </div>
