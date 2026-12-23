@@ -22,7 +22,6 @@ import {
   loadReguliers,
   loadSite,
   loadTarifs,
-  loadZone,
   type AboutContent,
   type BloownContent,
   type ContactContent,
@@ -31,7 +30,6 @@ import {
   type PromenadesContent,
   type ReguliersContent,
   type TarifsContent,
-  type ZoneContent,
 } from '@/lib/content'
 
 const BLOB_PATH_D =
@@ -518,52 +516,6 @@ function TarifsSection({ tarifs }: { tarifs: TarifsContent }) {
   )
 }
 
-function ZoneSection({ zone }: { zone: ZoneContent }) {
-  return (
-    <section id="zone" className="bg-white py-16 sm:py-24">
-      <Container className="flex flex-col gap-10 sm:gap-14">
-        <div className="flex flex-col gap-4">
-          <p className="font-accent-bold text-lg/7 text-secondary-500">{zone.eyebrow}</p>
-          <h2 className="max-w-[24ch] font-accent text-3xl text-balance text-primary-800 sm:text-4xl">
-            {zone.heading}
-          </h2>
-          <p className="max-w-[56ch] text-base/7 text-pretty text-surface-700">{zone.intro}</p>
-        </div>
-
-        <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
-          <div className="flex flex-col gap-4">
-            <h3 className="font-accent text-xl text-primary-800">Communes desservies</h3>
-            <ul role="list" className="flex flex-wrap gap-2">
-              {zone.communes.map((commune) => (
-                <li
-                  key={commune}
-                  className="rounded-full bg-primary-50 px-3 py-1 text-sm/6 text-primary-800 outline-1 -outline-offset-1 outline-primary-100"
-                >
-                  {commune}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <h3 className="font-accent text-xl text-secondary-700">Lieux de promenade</h3>
-            <ul role="list" className="flex flex-wrap gap-2">
-              {zone.walkPlaces.map((place) => (
-                <li
-                  key={place}
-                  className="rounded-full bg-secondary-50 px-3 py-1 text-sm/6 text-secondary-700 outline-1 -outline-offset-1 outline-secondary-100"
-                >
-                  {place}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
 function ContactSection({ contact }: { contact: ContactContent }) {
   return (
     <section id="contact" className="relative overflow-clip bg-primary-600 py-16 text-white sm:py-24">
@@ -620,7 +572,6 @@ export async function LandingForet() {
   const { whatsapp } = loadSite()
   const hero = loadHero(whatsapp.number)
   const about = loadAbout()
-  const zone = loadZone()
   const bloown = loadBloown()
   const promenades = loadPromenades(whatsapp.number)
   const garde = loadGarde(whatsapp.number)
@@ -643,8 +594,6 @@ export async function LandingForet() {
       <ReguliersSection reguliers={reguliers} />
 
       <TarifsSection tarifs={tarifs} />
-
-      <ZoneSection zone={zone} />
 
       <ContactSection contact={contact} />
     </>

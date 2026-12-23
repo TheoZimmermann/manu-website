@@ -116,7 +116,7 @@ export default async function ZonePage({ params }: { params: Params }) {
             ))}
             <li>
               <Link
-                href="/#zone"
+                href="/#a-propos"
                 className="rounded-full bg-white px-4 py-1.5 text-sm/6 text-primary-800 outline-1 -outline-offset-1 outline-surface-300 transition hover:bg-primary-50"
               >
                 Voir toute la zone desservie

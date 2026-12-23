@@ -28,7 +28,9 @@ stats:
 ---
 
 Manu & Dogs est un service de promenade et de pension familiale pour chiens basé à Crissier (VD),
-qui dessert Lausanne, l'Ouest lausannois et le district de Morges.
+qui dessert Lausanne, l'Ouest lausannois et le district de Morges. Nous promenons aussi bien à
+[Crissier](/promenade-chien/crissier/), à [Renens](/promenade-chien/renens/) que sur
+[Lausanne et l'Ouest lausannois](/promenade-chien/lausanne-ouest/).
 
 Chaque chien possède son tempérament, sa sensibilité et ses habitudes. Je prends le temps de comprendre
 son langage pour lui garantir des journées détendues et équilibrées.

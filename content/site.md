@@ -66,7 +66,6 @@ footer:
         - { href: '/promenade-chien/crissier/', label: Crissier }
         - { href: '/promenade-chien/renens/', label: Renens }
         - { href: '/promenade-chien/lausanne-ouest/', label: Lausanne-Ouest }
-        - { href: '/#zone', label: Zone desservie }
     - title: La Meute
       links:
         - { href: '/#reguliers', label: Les Réguliers }

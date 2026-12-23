@@ -19,6 +19,13 @@ items:
       moulin de Lussery-Villars et la forêt d'Apples. Le ramassage à domicile
       couvre Lausanne, l'Ouest lausannois et le district de Morges, de
       Gollion à Saint-Sulpice et du Mont-sur-Lausanne à Ecublens.
+    links:
+      - label: Zone Crissier
+        href: /promenade-chien/crissier/
+      - label: Zone Renens
+        href: /promenade-chien/renens/
+      - label: Zone Lausanne-Ouest
+        href: /promenade-chien/lausanne-ouest/
 
   - question: Combien coûte une promenade, une journée de garde ou 24 h de pension ?
     answer: >-

@@ -1,9 +1,11 @@
 import { Blob } from '@/components/elements/blob'
 import { ButtonLink } from '@/components/elements/button'
 import { Container } from '@/components/elements/container'
+import { ArrowNarrowRightIcon } from '@/components/icons/arrow-narrow-right-icon'
 import { WhatsAppIcon } from '@/components/icons/social/whatsapp-icon'
 import { loadFaqPage, loadSite, waUrl } from '@/lib/content'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Questions fréquentes (FAQ)',
@@ -44,7 +46,24 @@ export default function FaqPage() {
                   </svg>
                 </span>
               </summary>
-              <div className="px-5 pb-6 text-base/7 text-pretty text-surface-700 sm:px-7 sm:pb-7">{item.answer}</div>
+              <div className="px-5 pb-6 text-base/7 text-pretty text-surface-700 sm:px-7 sm:pb-7">
+                {item.answer}
+                {item.links && (
+                  <p className="mt-4 flex flex-wrap items-center gap-2">
+                    <span className="text-sm/6 text-surface-600">Voir la page :</span>
+                    {item.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="group/link flex items-center gap-1.5 rounded-full bg-surface-50 py-1.5 pr-3.5 pl-4 text-sm/6 text-primary-800 outline-1 -outline-offset-1 outline-surface-300 transition hover:bg-primary-50 hover:text-primary-600"
+                      >
+                        {link.label}
+                        <ArrowNarrowRightIcon className="text-secondary-600 transition-transform duration-300 group-hover/link:translate-x-0.5" />
+                      </Link>
+                    ))}
+                  </p>
+                )}
+              </div>
             </details>
           ))}
         </div>

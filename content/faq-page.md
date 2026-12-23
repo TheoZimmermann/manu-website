@@ -49,6 +49,25 @@ extraItems:
       chien est ramassé chez vous dès 8h le matin ou dès 13h l'après-midi,
       puis ramené à domicile en fin d'après-midi dans ce même véhicule.
 
+  - question: Dans quelle zone suis-je et quelles communes sont desservies ?
+    answer: >-
+      Le ramassage à domicile est organisé en trois zones : la zone Crissier,
+      où Manu & Dogs est basé (Crissier, Romanel-sur-Lausanne, Cheseaux,
+      Echandens, Bussigny et le district de Morges), la zone Renens
+      (Renens, Chavannes-près-Renens, Prilly, Ecublens et les environs) et la
+      zone Lausanne-Ouest (Lausanne, Le Mont-sur-Lausanne et
+      Belmont-sur-Lausanne). Chaque page de zone détaille les communes
+      desservies et les lieux de balade du secteur ; si votre commune ne
+      figure dans aucune liste, demandez sur WhatsApp, une solution est
+      souvent trouvée.
+    links:
+      - label: Zone Crissier
+        href: /promenade-chien/crissier/
+      - label: Zone Renens
+        href: /promenade-chien/renens/
+      - label: Zone Lausanne-Ouest
+        href: /promenade-chien/lausanne-ouest/
+
   - question: Acceptez-vous les mâles entiers ?
     answer: >-
       Oui, les mâles entiers sont acceptés, à condition qu'ils ne montrent

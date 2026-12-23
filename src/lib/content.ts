@@ -96,7 +96,9 @@ export type ZoneContent = {
   bodyHtml: string
 }
 
-export type FaqItem = { question: string; answer: string }
+export type FaqLink = { label: string; href: string }
+
+export type FaqItem = { question: string; answer: string; links?: FaqLink[] }
 
 export type FaqPageContent = {
   eyebrow: string
@@ -263,19 +265,6 @@ export function loadPromenades(number: string): PromenadesContent {
     intro: data.intro as string,
     hoursChips: data.hoursChips as string[],
     services,
-  }
-}
-
-/** Section « Zone desservie » — communes de ramassage et lieux de promenade */
-export function loadZone(): ZoneContent {
-  const { data } = readSection('home/zone.md')
-  return {
-    eyebrow: data.eyebrow as string,
-    heading: data.heading as string,
-    intro: data.intro as string,
-    communes: data.communes as string[],
-    walkPlaces: data.walkPlaces as string[],
-    bodyHtml: '',
   }
 }
 
